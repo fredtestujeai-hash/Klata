@@ -6,7 +6,7 @@ https://fredtestujeai-hash.github.io/Klata/
 - Codzienne wyzwanie na całe ciało, około 1,5 godziny, przerwy najwyżej 60 s.
 - Podział czasu z kolejności priorytetów (klatka, brzuch, biceps, ramiona, plecy, dolna partia ciała), przeciąganych w Ustawieniach.
 - Ćwiczenia w blokach według sprzętu: bez sprzętu, hantle 12,5 kg, hantle 6 kg, kettlebell 25 kg, guma. Najwyżej trzy rodzaje sprzętu dziennie.
-- 71 ćwiczeń z animowanymi postaciami, wymiana ćwiczenia na losowe inne na tę samą partię.
+- 84 ćwiczenia z animowanymi postaciami, wymiana ćwiczenia na losowe inne na tę samą partię.
 - Osobny poziom każdej partii i wspólna intensywność 1–10, która rośnie z postępem.
 - Trening prowadzony seria po serii, zegar przerw, wcześniejsze zakończenie z zapisem.
 - Rangi, odznaki, wykresy i historia liczone z zapisanych treningów.

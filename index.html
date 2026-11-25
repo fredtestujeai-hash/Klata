@@ -947,6 +947,19 @@ const EX = {
   chairDip:{cat:'arms',eq:'bw',name:'Pompki tyłem na krześle',f:1.15,r:[8,25],sp:2.6,rest:45,tag:'triceps, dół klatki',m:{tri:2,pec:1,delt:1},cue:'Dłonie na krawędzi stabilnego krzesła, nogi przed sobą. Opuść biodra, aż łokcie będą zgięte do 90°, wypchnij. Barki z dala od uszu.'},
   bandTri:{cat:'arms',eq:'band',name:'Prostowanie gumy nad głową',f:1.4,r:[12,25],rest:30,tag:'triceps, pompa',m:{tri:2},cue:'Przydepnij gumę z tyłu, chwyć ją za głową. Łokcie wysoko i wąsko, prostuj ręce do góry. Wracaj wolno.'},
 
+  crunch:{cat:'abs',eq:'bw',name:'Spięcia brzucha',f:1.6,r:[12,35],tag:'góra brzucha',m:{abs:2},cue:'Leżysz, kolana ugięte, dłonie przy skroniach. Oderwij łopatki od podłogi, dociągając żebra do bioder, na górze wydech i sekunda napięcia. Nie ciągnij za kark.'},
+  reverseCrunch:{cat:'abs',eq:'bw',name:'Odwrotne spięcia',f:1.2,r:[10,25],tag:'dół brzucha',m:{abs:2},cue:'Leżysz, uda pionowo, kolana zgięte. Podwiń miednicę i unieś biodra z podłogi, kolana do klatki. Opuszczaj wolno, bez zamachu.'},
+  legRaise:{cat:'abs',eq:'bw',name:'Unoszenie nóg leżąc',f:1.1,r:[8,22],sp:3,tag:'dół brzucha',m:{abs:2},cue:'Leżysz, lędźwie wciśnięte w podłogę, dłonie pod pośladkami. Unieś proste nogi do pionu i opuść wolno tuż nad podłogę. Gdy lędźwie się odrywają, ugnij kolana.'},
+  vUp:{cat:'abs',eq:'bw',name:'Scyzoryki',f:0.75,r:[6,18],sp:3,tag:'cały prosty brzucha',m:{abs:2},cue:'Leżysz, ręce za głową. Unieś jednocześnie proste nogi i tułów, sięgnij dłońmi do stóp. Wróć powoli. Łatwiej: ugnij kolana.'},
+  deadBug:{cat:'abs',eq:'bw',name:'Martwy robak',f:1.0,r:[8,20],sp:3,tag:'głęboki brzuch',m:{abs:2},cue:'Leżysz, ręce w górę, uda pionowo. Opuść jednocześnie rękę za głowę i przeciwną nogę nad podłogę, wróć, zmień stronę. Lędźwie cały czas na podłodze. Liczysz obie strony razem.'},
+  floorBike:{cat:'abs',eq:'bw',name:'Rowerek leżąc',f:1.9,r:[16,40],sp:1.6,tag:'skośne + prosty brzucha',m:{obl:2,abs:2},cue:'Leżysz, łopatki nad podłogą. Łokieć do przeciwnego kolana, druga noga prosta nisko nad ziemią. Płynnie, bez szarpania karku. Liczysz obie strony razem.'},
+  flutter:{cat:'abs',eq:'bw',name:'Nożyce',f:2.2,r:[20,50],sp:1,tag:'dół brzucha',m:{abs:2},cue:'Leżysz, lędźwie w podłodze, nogi proste tuż nad ziemią. Małe, szybkie ruchy góra i dół na zmianę. Liczysz każdy ruch jednej nogi.'},
+  mountain:{cat:'abs',eq:'bw',name:'Wspinaczka w podporze',f:2.2,r:[20,50],sp:1,tag:'brzuch + kondycja',m:{abs:2,obl:1},cue:'Podpór jak do pompki. Na zmianę przyciągaj kolano pod klatkę, biodra nisko, barki nad dłońmi. Szybko, ale równo. Liczysz każde kolano.'},
+  plank:{cat:'abs',eq:'bw',unit:'sec',name:'Deska',f:1,tag:'cały gorset mięśniowy',m:{abs:2,obl:1},cue:'Przedramiona na podłodze, łokcie pod barkami. Podwiń miednicę, ściśnij pośladki i brzuch jak przed uderzeniem. Ciało w linii, oddychaj.'},
+  sidePlank:{cat:'abs',eq:'bw',unit:'sec',side:true,name:'Deska bokiem',f:1,tag:'skośne, talia',m:{obl:2},cue:'Podpór na jednym przedramieniu, stopy jedna na drugiej, druga ręka w górę. Wypchnij biodra do sufitu i trzymaj linię prostą.'},
+  hollow:{cat:'abs',eq:'bw',unit:'sec',name:'Łódka',f:1,tag:'cały prosty brzucha',m:{abs:2},cue:'Leżysz, unieś łopatki i proste nogi, ręce za głową w przedłużeniu ciała. Lędźwie wciśnięte w podłogę. Łatwiej: ręce wzdłuż ciała albo wyżej nogi.'},
+  dbCrunch:{cat:'abs',eq:'db12',one:true,name:'Spięcia z hantlem',f:0.95,r:[8,20],rest:30,tag:'góra brzucha',m:{abs:2},cue:'Leżysz, hantel oburącz na klatce. Oderwij łopatki, dociągnij żebra do bioder, sekunda napięcia, powoli w dół.'},
+  dbRussian:{cat:'abs',eq:'db12',one:true,name:'Rosyjskie skręty z hantlem',f:1.4,r:[12,30],sp:1.8,rest:30,tag:'skośne, rotacja',m:{obl:2,abs:1},cue:'Siad z tułowiem odchylonym do tyłu, pięty lekko nad podłogą. Przenoś hantel z boku na bok, skręcając barki. Plecy proste. Liczysz obie strony razem.'},
   bandChop:{cat:'abs',eq:'band',name:'Drwal z gumą',f:0.9,r:[10,20],side:true,tag:'rotacja, skośne',m:{obl:2,abs:1},cue:'Przydepnij gumę jedną stopą, chwyć oburącz. Prowadź ręce po skosie z dołu ponad przeciwny bark, skręcając tułów. Biodra stabilne, wracaj wolno.'}
 };
 const CATS={
@@ -965,7 +978,7 @@ const POOL={
   chest:{hi:['standard','dbFloorPress','decline','kbFloorPress','wide','archer','dbPullover','stagger','diamond'],lo:['dbFly','incline','bandPress','tempo','bandPushup','narrow','pause','hindu']},
   bic:{hi:['dbCurl','kbCurl','dbHammer'],lo:['bandCurl','dbSlowCurl','bandHammer']},
   back:{hi:['kbRow','dbRow','renegade','kbDeadlift'],lo:['bandRow','dbShrug','bandPulldown','superman','bandPullApart']},
-  abs:{hi:['dbWoodchop','dbSuitcase','kneeHold','dbTwist','sideBend','dbHalo'],lo:['crossCrunch','bandChop','bicycle','vacuum','sideCrunch','toeTouch','twist','woodchop']},
+  abs:{hi:['dbWoodchop','legRaise','dbCrunch','dbSuitcase','vUp','dbRussian','kneeHold','sideBend','hollow','dbTwist','dbHalo'],lo:['crunch','plank','crossCrunch','reverseCrunch','floorBike','sidePlank','bandChop','deadBug','flutter','bicycle','vacuum','mountain','sideCrunch','toeTouch','twist','woodchop']},
   legs:{hi:['kbGoblet','dbBulgarian','dbRDL','kbSLDL','dbSquat','dbLunge','dbThruster'],lo:['kbSwing','kbBridge','kbCalf','bandSquat','wallSit']},
   arms:{hi:['dbPress','dbOverhead','kbPress','chairDip','pike'],lo:['dbLateral','bandTri','dbRear','dbSkull','bandLateral','dbFront','dbKickback','bandUpright']}
 };
@@ -1218,6 +1231,20 @@ function lie(o){
   const Wf=o.Wf||vadd(W,DEPTH),af=o.Ef?{m:o.Ef,e:Wf}:ik(Sf,Wf,UA2,FA2,vadd(Sf,o.h||[6,10]));
   return {Hd:Hd,Nk:Nk,Pc:P,Sn:Nk,Sf:Sf,En:an.m,Wn:an.e,Ef:af.m,Wf:af.e,Pn:P,Pf:Pf,Kn:ln.m,Fn:ln.e,Kf:lf.m,Ff:lf.e};
 }
+/* leżenie na plecach z uniesionym tułowiem i dowolnymi nogami: th to kąt tułowia, leg to kąt prostej nogi */
+function sup(o){
+  const P=o.P||[88,80],a=(o.th||0)*Math.PI/180,u=[-Math.cos(a),-Math.sin(a)],S=vadd(P,vmul(u,28)),b=a+(o.hd==null?10:o.hd)*Math.PI/180,Hd=vadd(S,[-Math.cos(b)*10.5,-Math.sin(b)*10.5]);
+  const Sf=vadd(S,DEPTH),Pf=vadd(P,DEPTH);
+  const leg=(q,deg,F,K)=>{if(deg!=null){const r=deg*Math.PI/180,d=[Math.cos(r),-Math.sin(r)];return {m:vadd(q,vmul(d,20)),e:vadd(q,vmul(d,40))};}if(K)return {m:K,e:F};return ik(q,F||[112,85],20,20,vadd(vmid(q,F||[112,85]),[2,-24]));};
+  const ln=leg(P,o.leg,o.F,o.K),lf=leg(Pf,o.leg2!=null?o.leg2:(o.F2||o.K2?null:o.leg),o.F2?vadd(o.F2,DEPTH):(o.F?vadd(o.F,DEPTH):null),o.K2?vadd(o.K2,DEPTH):(o.K&&!o.F2?vadd(o.K,DEPTH):null));
+  const W=o.W==='head'?vadd(Hd,[3,-4.5]):o.W==='chest'?vadd(S,[12*Math.cos(a)+8*Math.sin(a),12*Math.sin(a)-8*Math.cos(a)]):o.W==='up'?vadd(S,vmul(u,26.5)):(o.W||[86,83]);
+  const hn=o.W==='head'?[6,-14]:o.W==='chest'?[0,14]:(o.h||[4,10]),an=ik(S,W,UA2,FA2,vadd(S,hn)),Wf=o.W2||vadd(W,DEPTH),af=ik(Sf,Wf,UA2,FA2,vadd(Sf,hn));
+  return {Hd:Hd,Nk:S,Pc:P,Sn:S,Sf:Sf,En:an.m,Wn:an.e,Ef:af.m,Wf:af.e,Pn:P,Pf:Pf,Kn:ln.m,Fn:ln.e,Kf:lf.m,Ff:lf.e};
+}
+function elbowPlank(a,up){
+  const F=[44,82],b=plankAt(F,a),Sf=vadd(b.S,DEPTH),E=[b.S[0]-1,80],W=[b.S[0]+14,81],q=up?{En:vadd(b.S,[1,-16.5]),Wn:vadd(b.S,[1,-32.5])}:{En:E,Wn:W};
+  return Object.assign({Hd:b.H,Nk:b.S,Pc:b.P,Sn:b.S,Sf:Sf,Ef:up?E:vadd(E,[-2.5,0]),Wf:up?W:vadd(W,[-2.5,0]),Pn:b.P,Pf:vadd(b.P,DEPTH),Kn:b.K,Kf:vadd(b.K,DEPTH),Fn:F,Ff:vadd(F,[-2.5,0])},q);
+}
 function prone(u){
   const P=[66,80.5],Nk=[93.6,80.5-7*u],Hd=[103,79.5-9.5*u],S=Nk,Sf=vadd(S,DEPTH),F=[27,82-9*u],K=[46,81-3.5*u],W=[119,82-13*u],E=vmid(S,W);
   return {Hd:Hd,Nk:Nk,Pc:P,Sn:S,Sf:Sf,En:E,Wn:W,Ef:vadd(E,DEPTH),Wf:vadd(W,DEPTH),Pn:P,Pf:vadd(P,DEPTH),Kn:K,Kf:vadd(K,DEPTH),Fn:F,Ff:vadd(F,DEPTH)};
@@ -1274,6 +1301,19 @@ function figExtra(key){
       return sd([up,dn],[{to:1,t:1.1,hold:.2},{to:0,t:.8,hold:.35}],Object.assign({vb:TALL,mus:'none',m3:-1},key==='bandTri'?{bands:[['Wn','heel'],['Wf','heel']]}:{gear:[{t:'p',at:'Wn',s:1}]}));}
     case 'dbKickback':{const h=hinge(),E=[84,45],a=armTo(h,{En:E,Wn:[86,58],Ef:vadd(E,DEPTH),Wf:[83.5,56]}),b=armTo(h,{En:E,Wn:[72.4,50],Ef:vadd(E,DEPTH),Wf:[70,48]});return sd([a,b],[{to:1,t:.7,hold:.5},{to:0,t:1,hold:.15}],{mus:'none',m3:-1,gear:pair('p',.82)});}
     case 'chairDip':return sd([dip([70,34],[84,58]),dip([72,46],[84,71])],PP,{vb:'44 10 84 80',mus:'none',m3:-1,props:[[52,62,20,24.5]]});
+    case 'crunch':{const q={W:'head',hd:14};return sd([sup(Object.assign({th:5},q)),sup(Object.assign({th:34},q))],[{to:1,t:.7,hold:.5},{to:0,t:1,hold:.1}],{vb:'32 37 94 53',lying:true,mus:'abs'});}
+    case 'dbCrunch':{const q={W:'chest',hd:14};return sd([sup(Object.assign({th:5},q)),sup(Object.assign({th:32},q))],[{to:1,t:.8,hold:.5},{to:0,t:1.1,hold:.1}],{vb:'32 37 94 53',lying:true,mus:'abs',gear:[{t:'p',at:'Wn',s:1}]});}
+    case 'reverseCrunch':return sd([sup({th:2,K:[90,60],F:[109,63],W:[86.5,82.5]}),sup({P:[86,75],th:-8,K:[73,60],F:[88,47],W:[85,83]})],[{to:1,t:.8,hold:.4},{to:0,t:1.1,hold:.1}],{vb:'36 38 90 52',lying:true,mus:'abs'});
+    case 'legRaise':return sd([sup({th:2,leg:5,W:[86,84]}),sup({th:2,leg:82,W:[86,84]})],[{to:1,t:1,hold:.2},{to:0,t:1.5,hold:.15}],{vb:'36 34 100 56',lying:true,mus:'abs'});
+    case 'flutter':return sd([sup({th:10,leg:8,leg2:28,W:[86,84]}),sup({th:10,leg:28,leg2:8,W:[86,84]})],[{to:1,t:.28},{to:0,t:.28}],{vb:'36 44 100 46',lying:true,mus:'abs'});
+    case 'floorBike':{const q={th:30,W:'head',hd:12};return sd([sup(Object.assign({K:[79,63],F:[97,60],leg2:14},q)),sup(Object.assign({leg:14,K2:[79,63],F2:[97,60]},q))],[{to:1,t:.5,hold:.08},{to:0,t:.5,hold:.08}],{vb:'34 36 102 54',lying:true,mus:'abs'});}
+    case 'deadBug':{const K=[90,60.5],F=[109,62],U=[61,53.5],a=sup({th:2,K:K,F:F,W:U}),b=sup({th:2,leg:8,K2:K,F2:F,W:U,W2:[36,69],h:[-4,-12]}),c=sup({th:2,K:K,F:F,leg2:8,W:[36,71],W2:U,h:[-4,-12]});b.En=a.En;b.Wn=a.Wn;c.Ef=a.Ef;c.Wf=a.Wf;return sd([a,b,c],[{to:1,t:.9,hold:.25},{to:0,t:.8},{to:2,t:.9,hold:.25},{to:0,t:.8}],{vb:'30 38 104 52',lying:true,mus:'abs'});}
+    case 'vUp':return sd([sup({th:2,leg:4,W:'up',hd:2}),sup({P:[84,81],th:56,leg:54,W:[91,50],hd:6})],[{to:1,t:.8,hold:.25},{to:0,t:1.1,hold:.15}],{vb:'20 34 112 56',lying:true,mus:'abs'});
+    case 'hollow':return sd([sup({th:17,leg:13,W:'up',hd:8}),sup({th:20,leg:16,W:'up',hd:8})],[{to:1,t:1.3},{to:0,t:1.3}],{vb:'20 40 114 50',lying:true,mus:'abs'});
+    case 'plank':return sd([elbowPlank(11.4),elbowPlank(12.2)],[{to:1,t:1.4},{to:0,t:1.4}],{plank:true,floor:82,head:6.5,mus:'abs',m3:0});
+    case 'sidePlank':return sd([elbowPlank(11.4,1),elbowPlank(13.6,1)],[{to:1,t:1.2,hold:.6},{to:0,t:1.2}],{plank:true,floor:82,head:6.5,mus:'abs',m3:0});
+    case 'mountain':{const a=pk(),kn=(p,n)=>{const P=n?p.Pn:p.Pf,F=vadd(P,[13,17]),l=ik(P,F,22,22,vadd(P,[26,2]));return n?{Kn:l.m,Fn:l.e}:{Kf:l.m,Ff:l.e};};return sd([armTo(a,kn(a,1)),armTo(a,kn(a,0))],[{to:1,t:.32,hold:.05},{to:0,t:.32,hold:.05}],{plank:true,floor:82,head:6.5,mus:'abs',m3:0});}
+    case 'dbRussian':{const q={P:[76,79],lean:-34,Fn:[107,80],hn:[4,10]};return sd([sideBody(Object.assign({Wn:[84,70],Wf:[82,66]},q)),sideBody(Object.assign({Wn:[80,52],Wf:[78,48]},q))],[{to:1,t:.5,hold:.12},{to:0,t:.5,hold:.12}],{vb:'38 27 90 62',lying:true,mus:'abs',gear:[{t:'z',at:'Wn',s:1}]});}
     case 'bandChop':return fr([standFront({bend:20,tw:.7,crouch:4,WL:[94,50],WR:[96,51]}),standFront({bend:-10,tw:-.7,WL:[53,6],WR:[55,7]})],[{to:1,t:.8,hold:.25},{to:0,t:1.1,hold:.15}],{bands:[['WR','FR']],fm:{abs:1}});
   }
   return null;
@@ -1411,7 +1451,7 @@ function figSVG(key,cls){
   const gr=(g,i)=>'<g class="gr" data-g="'+i+'">'+(g.t==='z'?'<circle r="4.3"/><circle class="in" r="1.5"/>':'<rect class="bar" x="-7" y="-1.4" width="14" height="2.8" rx="1.2"/><rect x="-8.8" y="-4.2" width="4" height="8.4" rx="1.3"/><rect x="4.8" y="-4.2" width="4" height="8.4" rx="1.3"/>')+'</g>';
   (d.gear||[]).forEach((g,i)=>{if(g.far)s+=gr(g,i);});
   (d.view==='front'?LAY_FRONT:LAY_SIDE).forEach(l=>{
-    if(l[0]==='m3'&&!d.plank&&!d.m3)return;
+    if(l[0]==='m3'&&(d.m3===0||(!d.plank&&!d.m3)))return;
     if(l[0]==='m4'&&!d.m4)return;
     if(d.view==='front'){const fm=d.fm||(d.cat==='abs'?{abs:1}:{});if((l[0]==='m1'||l[0]==='m2')&&!fm.abs)return;if(l[0]==='tp'&&!fm.trap)return;if(l[0]==='lt'&&!fm.lat)return;if((l[0]==='dl'||l[0]==='dr')&&!fm.delt)return;}
     if(l[0]==='na'&&d.bell)s+='<path class="kbh" data-k="kbh"/><path class="kbb" data-k="kb"/>';
@@ -1619,7 +1659,7 @@ function techOf(e,stage,hi,deload){
 }
 function baseItem(key,int,deload,hi){
   const e=EX[key],L=getLv(e.cat),sec=e.unit==='sec';let base,st=0;
-  if(sec)base=key==='wallSit'?clamp(20+L*1.5,20,90)*int:clamp(12+L*0.9,12,75)*int;
+  if(sec)base=(key==='wallSit'?clamp(20+L*1.5,20,90):key==='plank'?clamp(24+L*1.8,24,120):key==='sidePlank'?clamp(14+L*1.1,14,75):clamp(12+L*0.9,12,75))*int;
   else{
     const rg=rangeOf(e),kgr=REFKG[e.eq]?clamp(REFKG[e.eq]/gearKg(e.eq),0.5,2):1,raw=L*CATS[e.cat].sc*e.f*int*kgr,can=e.cat!=='abs'&&key!=='kbSwing'&&!(e.sp>=4);
     if(can){st=state.power.l>=7&&!deload&&hi?1:0;while(st<STAGES.length-1&&raw/STAGES[st].x>rg[1])st++;}
@@ -1635,7 +1675,7 @@ function restFor(target,key){
   b=Math.max(Math.min(b,20),b-((state.power&&state.power.l||1)-1)*2);
   return clamp(Math.round((b+s.restAdjust)/5)*5,REST_MIN,REST_MAX);
 }
-function setWork(it,t){return it.unit==='sec'?t*(it.side?2:1):t*it.sp*(it.side?2:1)+(it.side?6:0);}
+function setWork(it,t){return it.unit==='sec'?t*(it.side?2:1)+(it.side?6:0):t*it.sp*(it.side?2:1)+(it.side?6:0);}
 function itemSecs(it){return 15+it.sets.reduce((s,t)=>s+restFor(t,it.key)+setWork(it,t),0);}
 const EXMIN={chest:5.6,bic:5.2,arms:5.6,back:6,legs:6.8,abs:3.6};  /* ile minut zajmują średnio 4 serie ćwiczenia */
 const DAY_MIN=87*60,DAY_MAX=91*60;
@@ -1748,7 +1788,7 @@ function renderToday(){
   $('dayNotes').innerHTML=plan.notes.map(n=>'<div class="note">'+esc(n)+'</div>').join('');
   const swb=it=>session?'':'<div class="exa"><button type="button" class="swp" data-swap="'+it.slot+'">'+ICON.swap+'Wymień</button>'+(it.swapped?'<button type="button" class="swp un" data-unswap="'+it.slot+'">Przywróć</button>':'')+'</div>';
   const card=it=>'<div class="exc c-'+it.cat+(it.slot===freshSlot?' fresh':'')+'"><div class="tile">'+figSVG(it.key)+'</div><div><div class="no"><span class="mc"><i></i>'+catName(it.cat)+'</span><span class="rs">'+ICON.clock+restFor(it.sets[0],it.key)+' s</span></div><div class="nm">'+esc(it.name)+'</div><div class="tg">'+esc(it.tag)+'</div>'+
-    '<div class="chips">'+it.sets.map(s=>'<span class="chip">'+s+'</span>').join('')+(it.unit==='sec'?'<span class="chip unit">sekundy</span>':it.side?'<span class="chip unit">na stronę</span>':'')+'</div>'+(it.tech?'<div class="tech">'+esc(it.tech)+'</div>':'')+swb(it)+'</div></div>';
+    '<div class="chips">'+it.sets.map(s=>'<span class="chip">'+s+'</span>').join('')+(it.unit==='sec'?'<span class="chip unit">'+(it.side?'sek. na stronę':'sekundy')+'</span>':it.side?'<span class="chip unit">na stronę</span>':'')+'</div>'+(it.tech?'<div class="tech">'+esc(it.tech)+'</div>':'')+swb(it)+'</div></div>';
   const blocks=[];plan.items.forEach(it=>{let b=blocks[blocks.length-1];if(!b||b.eq!==it.eq){b={eq:it.eq,l:[]};blocks.push(b);}b.l.push(it);});
   $('planList').innerHTML=blocks.map((b,i)=>'<div class="sect gear"><span class="gic">'+gearIcon(b.eq)+'</span><span>'+gearName(b.eq)+'</span><i class="bar"></i><em>'+b.l.reduce((s,it)=>s+it.sets.length,0)+' serii · '+Math.round(b.l.reduce((s,it)=>s+itemSecs(it),0)/60)+' min</em></div><div class="card" style="margin-top:8px">'+b.l.map(card).join('')+'</div>').join('');
   $('startMeta').textContent=plan.items.length+' ćwiczeń · '+tot.sets+' serii · ~'+tot.min+' min';
@@ -1791,7 +1831,7 @@ function renderWorkout(){
   $('wkTech').textContent=st.tech||'';$('wkTech').classList.toggle('hidden',!st.tech);
   $('wkSwap').innerHTML=ICON.swap+'Wymień na inne';$('wkSwap').classList.toggle('hidden',!st.slot||!CATS[st.cat]||s.sessionIndex!==state.sessionIndex||s.sets.some(x=>x.ex===st.ex&&x.done));
   $('wkSetLab').textContent='Seria '+(st.si+1)+'/'+st.n+' · cel';$('wkTarget').textContent=st.target;
-  $('wkUnit').textContent=sec?'sekund':(st.side?'na stronę':'powt.');
+  $('wkUnit').textContent=sec?(st.side?'s na stronę':'sekund'):(st.side?'na stronę':'powt.');
   $('wkVal').value=st.actual!==null&&st.done?st.actual:st.target;
   $('wkHold').classList.toggle('hidden',!sec);if(sec)$('wkHold').textContent='Odliczaj '+st.target+' s';
   $('wkRest').textContent=st.rest+' s';
@@ -1919,7 +1959,7 @@ function openRest(sec,label,nx){
   $('restLab').classList.toggle('chg',!!(label&&label.indexOf('Zmiana sprzętu')===0));
   if(session){const dn=session.sets.filter(x=>x.done).length,N=session.sets.length;$('restProgTxt').textContent='Zrobione '+dn+' z '+N;$('restProgBar').style.width=Math.round(dn/N*100)+'%';}
   const rn=$('restNext');
-  if(nx){rn.classList.remove('hidden');rn.innerHTML='<div class="tile">'+figSVG(nx.key)+'</div><div><div class="k">Następna</div><div class="n">'+esc(nx.name)+'</div><div class="t">cel '+nx.target+(nx.unit==='sec'?' s':nx.side?' na stronę':'')+(nx.eq?' · '+gearName(nx.eq).toLowerCase():'')+'</div></div>';scanFigs(rn);}
+  if(nx){rn.classList.remove('hidden');rn.innerHTML='<div class="tile">'+figSVG(nx.key)+'</div><div><div class="k">Następna</div><div class="n">'+esc(nx.name)+'</div><div class="t">cel '+nx.target+(nx.unit==='sec'?' s':'')+(nx.side?' na stronę':'')+(nx.eq?' · '+gearName(nx.eq).toLowerCase():'')+'</div></div>';scanFigs(rn);}
   else rn.classList.add('hidden');
   $('rest').classList.remove('hidden');clearInterval(restTimer);restTimer=setInterval(tickRest,200);tickRest();
 }
