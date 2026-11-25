@@ -1,15 +1,15 @@
-# Klata — codzienne pompki na klatkę + brzuch na stojąco
+# Klata — wyzwanie dnia 1,5 h
 
 Aplikacja webowa na telefon (`index.html`), hostowana przez GitHub Pages:
 https://fredtestujeai-hash.github.io/Klata/
 
-- Plan dnia liczony z testu maksymalnego, 7 różnych dni akcentujących inne części klatki.
-- Blok brzucha na stojąco po pompkach (13 ćwiczeń, część z hantlem, osobny poziom i progresja).
-- Blok kettlebell na koniec (6 ćwiczeń, osobny poziom i progresja), można go wyłączyć w ustawieniach.
-- Trening prowadzony seria po serii, zegar przerw, odliczanie dla ćwiczeń na czas.
-- Można zakończyć trening w dowolnym momencie i zapisać zaliczone serie.
-- Animowane sylwetki ćwiczeń, mapa mięśni dnia, wykresy postępu i historia.
-- Rangi liczone z poziomu pompek, odznaki i kamienie milowe liczone z historii (bez nowych pól w danych).
+- Codzienne wyzwanie na całe ciało, około 1,5 godziny, przerwy najwyżej 60 s.
+- Podział czasu z kolejności priorytetów (klatka, brzuch, biceps, ramiona, plecy, dolna partia ciała), przeciąganych w Ustawieniach.
+- Ćwiczenia w blokach według sprzętu: bez sprzętu, hantle 12,5 kg, hantle 6 kg, kettlebell 25 kg, guma. Najwyżej trzy rodzaje sprzętu dziennie.
+- 71 ćwiczeń z animowanymi postaciami, wymiana ćwiczenia na losowe inne na tę samą partię.
+- Osobny poziom każdej partii i wspólna intensywność 1–10, która rośnie z postępem.
+- Trening prowadzony seria po serii, zegar przerw, wcześniejsze zakończenie z zapisem.
+- Rangi, odznaki, wykresy i historia liczone z zapisanych treningów.
 - Dane: lokalnie w przeglądarce + synchronizacja do Supabase (tabela `klata_data`, jeden wiersz).
 - Działa offline i instaluje się na ekranie głównym (manifest + service worker).
 
