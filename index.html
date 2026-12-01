@@ -496,6 +496,11 @@
   .prm{font-family:var(--cond);font-weight:700;font-size:14px;color:var(--ink-2);white-space:nowrap}
   .pre,.prh{display:flex;align-items:center;justify-content:center;width:36px;height:48px;color:var(--dim)} .pre svg{width:20px;height:20px} .prh svg{width:22px;height:22px} .prh{cursor:grab;touch-action:none;width:44px;height:56px}
   .pr.off{background:rgba(255,255,255,.02);border-color:var(--hair)} .pr.off .prt,.pr.off .prn,.pr.off .prm{color:var(--mute)} .pr.off .cd{opacity:.3}
+  .xlv{margin-left:7px;padding:1px 6px;border-radius:6px;background:rgba(var(--cr),.16);color:var(--c);font-weight:700;letter-spacing:.6px}
+  .xlb{margin-top:12px;padding:12px 14px;border-radius:16px;background:rgba(5,9,15,.5);border:1px solid var(--hair)}
+  .xlb .cnt{font-family:var(--cond);font-weight:700;font-size:14px;color:var(--dim)} .xlb .cnt b{font-family:var(--disp);font-size:20px;color:var(--ink)}
+  .xlr{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--hair);font-family:var(--cond);font-weight:600;font-size:15px}
+  .xlr:first-of-type{border-top:none} .xlr b{font-family:var(--disp);font-weight:900;font-size:18px;white-space:nowrap}
   /* wymiana ćwiczenia */
   .exa{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
   .swp{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:11px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);font-family:var(--cond);font-weight:700;font-size:13px;letter-spacing:.7px;text-transform:uppercase;color:var(--ink-2);transition:transform .1s,background .15s}
@@ -734,7 +739,7 @@
       <p class="small muted">Żeby mięśnie odpoczywały, akcent codziennie zmienia stronę: raz mocniej idą priorytety 1, 3 i 5, raz 2, 4 i 6. Co 7. dzień jest lżejsza pompa całego ciała, a co 4. tydzień lżejszy.</p>
       <p class="small muted">Ćwiczenia są ułożone <b class="ink">blokami według sprzętu</b>, więc bierzesz kettla, robisz całe, odkładasz i dopiero potem sięgasz po hantle albo gumę.</p>
       <p class="small muted">Przerwa między seriami to <b class="ink">najwyżej 60 sekund</b>. Im wyższa intensywność, tym krótsza. W tym samym czasie robisz wtedy więcej serii.</p>
-      <p class="small muted"><b class="ink">Progres.</b> Każda partia ma swój poziom i rośnie osobno. Gdy powtórzeń robi się za dużo, zamiast dokładać kolejne utrudniam ruch: wolniejsze opuszczanie, pauza, półtora powtórzenia. Po trzech udanych wyzwaniach rośnie <b class="ink">intensywność 1–10</b>: od 2 dochodzą serie do odmowy, od 7 rest-pause.</p>
+      <p class="small muted"><b class="ink">Progres.</b> Każde ćwiczenie ma swój poziom: gdy zaliczysz wszystkie jego serie na celu, następnym razem dostaje o poziom więcej, czyli co najmniej jedno powtórzenie albo 3 sekundy więcej w każdej serii. Gdy zrobisz mniej niż 85% celu, cofa się o poziom. Do tego każda partia ma swój poziom i rośnie osobno. Gdy powtórzeń robi się za dużo, zamiast dokładać kolejne utrudniam ruch: wolniejsze opuszczanie, pauza, półtora powtórzenia. Po trzech udanych wyzwaniach rośnie <b class="ink">intensywność 1–10</b>: od 2 dochodzą serie do odmowy, od 7 rest-pause.</p>
       <p class="small muted">Nie pasuje Ci ćwiczenie? Dotknij <b class="ink">Wymień</b> przy nim w planie dnia albo w trakcie treningu. Za każdym razem losuję inne na tę samą partię, aż trafisz na pasujące. W trakcie treningu losuję najpierw z tego samego sprzętu. Zamiana obowiązuje do końca dzisiejszego treningu.</p>
       <p class="small muted">Możesz <b class="ink">zakończyć trening w dowolnym momencie</b> i zapisać to, co zrobiłeś. Partie zrobione w całości mogą awansować, niedokończone po prostu stoją.</p>
     </div>
@@ -749,6 +754,8 @@
         <tr><td>&lt; 75%</td><td>−2</td></tr>
         <tr><td>„Za lekko” / „Bardzo ciężko”</td><td>+1 / −1</td></tr>
         <tr><td>Partia niedokończona</td><td>maks. 0</td></tr>
+        <tr><td>Ćwiczenie: wszystkie serie na celu</td><td>+1 poz.</td></tr>
+        <tr><td>Ćwiczenie: poniżej 85% celu</td><td>−1 poz.</td></tr>
       </table>
     </div>
   </section>
@@ -1129,6 +1136,7 @@ function normalize(){
   /* przejście na wyzwanie dnia: nowe partie startują z poziomu kettlebell */
   if(!state.lv)state.lv={bic:state.kbLevel,back:state.kbLevel,legs:state.kbLevel,arms:state.kbLevel};
   if(!state.power||!state.power.l)state.power={l:1,p:0};
+  if(!state.exLv||typeof state.exLv!=='object')state.exLv={};
   if(!Array.isArray(state.prio))state.prio=PRIO_DEF.slice();
   if(!state.off){state.off={};if(state.settings.abs===false)state.off.abs=true;}
   state.settings.gear=Object.assign({db12:true,db6:true,kb:true,band:true},state.settings.gear||{});
@@ -1657,15 +1665,18 @@ function techOf(e,stage,hi,deload){
   else if(p>=4||(p>=2&&hi))t.push('ostatnia seria do odmowy');
   return t.join(' · ');
 }
+const exLvOf=k=>(state.exLv&&state.exLv[k])||0;
+const exBonus=(v,n,sec)=>n?Math.max(n*(sec?3:1),v*0.06*n):0;
 function baseItem(key,int,deload,hi){
-  const e=EX[key],L=getLv(e.cat),sec=e.unit==='sec';let base,st=0;
+  const e=EX[key],L=getLv(e.cat),sec=e.unit==='sec',xl=exLvOf(key);let base,st=0;
   if(sec)base=(key==='wallSit'?clamp(20+L*1.5,20,90):key==='plank'?clamp(24+L*1.8,24,120):key==='sidePlank'?clamp(14+L*1.1,14,75):clamp(12+L*0.9,12,75))*int;
+  if(sec)base=Math.min(150,base+exBonus(base,xl,true)*int);
   else{
-    const rg=rangeOf(e),kgr=REFKG[e.eq]?clamp(REFKG[e.eq]/gearKg(e.eq),0.5,2):1,raw=L*CATS[e.cat].sc*e.f*int*kgr,can=e.cat!=='abs'&&key!=='kbSwing'&&!(e.sp>=4);
+    const rg=rangeOf(e),kgr=REFKG[e.eq]?clamp(REFKG[e.eq]/gearKg(e.eq),0.5,2):1,raw0=L*CATS[e.cat].sc*e.f*int*kgr,raw=raw0+exBonus(raw0,xl,false)*int,can=e.cat!=='abs'&&key!=='kbSwing'&&!(e.sp>=4);
     if(can){st=state.power.l>=7&&!deload&&hi?1:0;while(st<STAGES.length-1&&raw/STAGES[st].x>rg[1])st++;}
     base=clamp(raw/STAGES[st].x,Math.max(3,Math.round(rg[0]*0.6)),rg[1]);
   }
-  return {key:key,cat:e.cat,eq:e.eq,unit:sec?'sec':'reps',side:!!e.side,name:e.name,tag:e.tag,cue:e.cue,tech:techOf(e,st,hi,deload),hi:hi,base:base,
+  return {key:key,cat:e.cat,eq:e.eq,unit:sec?'sec':'reps',side:!!e.side,name:e.name,tag:e.tag,cue:e.cue,tech:techOf(e,st,hi,deload),hi:hi,base:base,xl:xl,
     sp:(e.sp||(e.pu?2.5:e.cat==='abs'?2:3))*STAGES[st].sp,cap:e.cat==='abs'||(e.rest&&e.rest<=40)?4:5,sets:[]};
 }
 function setsOf(it,n){const a=[];for(let i=0;i<n;i++)a.push(Math.max(it.unit==='sec'?10:3,Math.round(it.base*(1-0.05*Math.min(i,3)))));return a;}
@@ -1787,7 +1798,7 @@ function renderToday(){
   $('dayRank').innerHTML=rankHTML(state.level);
   $('dayNotes').innerHTML=plan.notes.map(n=>'<div class="note">'+esc(n)+'</div>').join('');
   const swb=it=>session?'':'<div class="exa"><button type="button" class="swp" data-swap="'+it.slot+'">'+ICON.swap+'Wymień</button>'+(it.swapped?'<button type="button" class="swp un" data-unswap="'+it.slot+'">Przywróć</button>':'')+'</div>';
-  const card=it=>'<div class="exc c-'+it.cat+(it.slot===freshSlot?' fresh':'')+'"><div class="tile">'+figSVG(it.key)+'</div><div><div class="no"><span class="mc"><i></i>'+catName(it.cat)+'</span><span class="rs">'+ICON.clock+restFor(it.sets[0],it.key)+' s</span></div><div class="nm">'+esc(it.name)+'</div><div class="tg">'+esc(it.tag)+'</div>'+
+  const card=it=>'<div class="exc c-'+it.cat+(it.slot===freshSlot?' fresh':'')+'"><div class="tile">'+figSVG(it.key)+'</div><div><div class="no"><span class="mc"><i></i>'+catName(it.cat)+'<b class="xlv">poz. '+(it.xl+1)+'</b></span><span class="rs">'+ICON.clock+restFor(it.sets[0],it.key)+' s</span></div><div class="nm">'+esc(it.name)+'</div><div class="tg">'+esc(it.tag)+'</div>'+
     '<div class="chips">'+it.sets.map(s=>'<span class="chip">'+s+'</span>').join('')+(it.unit==='sec'?'<span class="chip unit">'+(it.side?'sek. na stronę':'sekundy')+'</span>':it.side?'<span class="chip unit">na stronę</span>':'')+'</div>'+(it.tech?'<div class="tech">'+esc(it.tech)+'</div>':'')+swb(it)+'</div></div>';
   const blocks=[];plan.items.forEach(it=>{let b=blocks[blocks.length-1];if(!b||b.eq!==it.eq){b={eq:it.eq,l:[]};blocks.push(b);}b.l.push(it);});
   $('planList').innerHTML=blocks.map((b,i)=>'<div class="sect gear"><span class="gic">'+gearIcon(b.eq)+'</span><span>'+gearName(b.eq)+'</span><i class="bar"></i><em>'+b.l.reduce((s,it)=>s+it.sets.length,0)+' serii · '+Math.round(b.l.reduce((s,it)=>s+itemSecs(it),0)/60)+' min</em></div><div class="card" style="margin-top:8px">'+b.l.map(card).join('')+'</div>').join('');
@@ -1827,7 +1838,7 @@ function renderWorkout(){
   $('wkFigWrap').classList.toggle('noh',!hk);
   if($('wkFig').dataset.k!==st.key){$('wkFig').innerHTML=figSVG(st.key);$('wkFig').dataset.k=st.key;}
   $('wkHands').innerHTML=hk?'<div class="tile">'+handsSVG(hk)+'</div><div class="cap">rozstaw dłoni</div>':'';
-  $('wkName').textContent=st.name;$('wkTag').textContent=st.tag;$('wkCue').textContent=st.cue;
+  $('wkName').textContent=st.name;$('wkTag').textContent=st.tag+' · poziom '+(exLvOf(st.key)+1);$('wkCue').textContent=st.cue;
   $('wkTech').textContent=st.tech||'';$('wkTech').classList.toggle('hidden',!st.tech);
   $('wkSwap').innerHTML=ICON.swap+'Wymień na inne';$('wkSwap').classList.toggle('hidden',!st.slot||!CATS[st.cat]||s.sessionIndex!==state.sessionIndex||s.sets.some(x=>x.ex===st.ex&&x.done));
   $('wkSetLab').textContent='Seria '+(st.si+1)+'/'+st.n+' · cel';$('wkTarget').textContent=st.target;
@@ -1904,30 +1915,39 @@ function finishSession(){
     const B=blockStats(l);if(!B.done)return;
     const n=s.deload?{lvl:b,delta:0}:nextLevel(B.ratio,feelSel,b,B.done<B.n,CATS[c].min);lvA[c]=n.lvl;rows.push({c:c,b:b,a:n.lvl,d:n.delta});
   });
+  const xB={},xA={},xRows=[];
+  if(!s.deload){const g={};s.sets.forEach(x=>{(g[x.ex]=g[x.ex]||[]).push(x);});
+    Object.keys(g).forEach(i=>{const l=g[i],k=l[0].key;if(!EX[k]||!l.every(x=>x.done&&!x.skip))return;
+      const b=exLvOf(k),tg=l.reduce((a,x)=>a+x.target,0),ac=l.reduce((a,x)=>a+x.actual,0);
+      const a=l.every(x=>x.actual>=x.target)?b+1:ac<tg*0.85?Math.max(0,b-1):b;
+      if(a!==b&&xB[k]==null){xB[k]=b;xA[k]=a;xRows.push({k:k,b:b,a:a});}});}
   const pwB={l:state.power.l,p:state.power.p},pw=nextPower(state.power,all,partial,s.deload);
-  touchStreak(t);CATK.forEach(c=>{if(lvA[c]!==lvB[c])setLv(c,lvA[c]);});state.power=pw;state.sessionIndex=s.sessionIndex+1;
+  touchStreak(t);CATK.forEach(c=>{if(lvA[c]!==lvB[c])setLv(c,lvA[c]);});state.power=pw;state.sessionIndex=s.sessionIndex+1;Object.keys(xA).forEach(k=>{if(xA[k])state.exLv[k]=xA[k];else delete state.exLv[k];});
   const exs=[];s.sets.forEach(x=>{if(!exs[x.ex])exs[x.ex]={key:x.key,cat:catOf(x),eq:x.eq,unit:x.unit,side:x.side,name:x.name,sets:[]};exs[x.ex].sets.push({target:x.target,actual:x.done?x.actual:null});});
   const pu=s.sets.filter(x=>EX[x.key]&&EX[x.key].pu),ab=s.sets.filter(x=>catOf(x)==='abs'),kb=s.sets.filter(x=>x.eq==='kb'||(EX[x.key]&&EX[x.key].eq==='kb'));
   hist.push({type:'session',v:7,date:t,day:s.day,dayNo:s.dayNo,week:s.week,deload:s.deload,sessionIndex:s.sessionIndex,
     target:pu.reduce((a,x)=>a+x.target,0),actual:pu.reduce((a,x)=>a+(x.done?x.actual:0),0),absActual:sumSets(ab).reps,kbActual:sumSets(kb).reps,
     reps:q.reps,kg:Math.round(q.kg),ratio:all.ratio==null?0:Math.round(all.ratio*100),
-    levelBefore:lvB.chest,levelAfter:lvA.chest,delta:rows.reduce((a,r)=>a+r.d,0),absLevelBefore:lvB.abs,absLevelAfter:lvA.abs,lvB:lvB,lvA:lvA,pwB:pwB,pwA:{l:pw.l,p:pw.p},
+    levelBefore:lvB.chest,levelAfter:lvA.chest,delta:rows.reduce((a,r)=>a+r.d,0),absLevelBefore:lvB.abs,absLevelAfter:lvA.abs,lvB:lvB,lvA:lvA,pwB:pwB,pwA:{l:pw.l,p:pw.p},xB:xB,xA:xA,
     partial:partial,setsDone:all.done,setsTotal:all.n,feel:feelSel,minutes:elapsedMin(s),exercises:exs.filter(Boolean)});
   const mins=elapsedMin(s);session=null;saveSession();saveState();saveHist();
   const up=rows.filter(r=>r.d>0).length,dn=rows.filter(r=>r.d<0).length,pwUp=pw.l>pwB.l;
   $('resMedal').innerHTML=medalSVG(pwUp?'abs':'push');$('resMedal').classList.toggle('gold',pwUp);
   const rk=rankOf(state.level),rankUp=rk.i>rkBefore,achNew=achUnlocked().filter(id=>!achBefore.includes(id));
-  $('resKicker').textContent=rankUp?'Nowa ranga':pwUp?'Intensywność w górę':up?'Poziom w górę':'Zapisano';
+  $('resKicker').textContent=rankUp?'Nowa ranga':pwUp?'Intensywność w górę':up||xRows.some(r=>r.a>r.b)?'Poziom w górę':'Zapisano';
   $('resTitle').textContent=rankUp?rk.name:pwUp?'Poziom mocy '+pw.l:up?'Mocniejszy niż wczoraj':partial?'Zrobione, liczy się':dn>up?'Odrobisz to':'Robota zrobiona';
   $('resStats').className='bigstat three';
   $('resStats').innerHTML='<div class="b t"><div class="v">'+cu(q.reps)+'</div><div class="k">powtórzeń</div></div><div class="b g"><div class="v">'+fmtT(q.kg)+'</div><div class="k">przerzucone</div></div><div class="b"><div class="v">'+cu(mins)+'</div><div class="k">minut</div></div>';
   $('resNew').innerHTML=achNew.map(id=>{const x=ACH.find(o=>o.id===id);return '<div class="unl">'+achSVG(x,true)+'<div><div class="k">Nowa odznaka</div><div class="n">'+x.t+'</div><div class="tiny muted">'+x.s+'</div></div></div>';}).join('');
   const row=r=>'<div class="lvrow c-'+r.c+'"><span class="k"><i class="cd"></i>'+catName(r.c)+'</span><span class="v '+(r.d>0?'up':r.d<0?'down':'flat')+'">'+(r.d===0?r.a+' <span class="tiny muted">bez zmian</span>':r.b+' → '+r.a+' <span class="tiny">('+(r.d>0?'+':'')+r.d+')</span>')+'</span></div>';
-  $('resLevels').innerHTML=prio().map(c=>rows.find(r=>r.c===c)).filter(Boolean).map(row).join('')+powerHTML(pw);
+  const xu=xRows.filter(r=>r.a>r.b),xd=xRows.filter(r=>r.a<r.b);
+  $('resLevels').innerHTML=(xRows.length?'<div class="xlb"><div class="row"><span class="eyebrow">Poziomy ćwiczeń</span><span class="cnt"><b>'+xu.length+'</b> w górę'+(xd.length?' · '+xd.length+' w dół':'')+'</span></div>'+
+    xu.concat(xd).map(r=>'<div class="xlr c-'+EX[r.k].cat+'"><span><i class="cd"></i>'+esc(EX[r.k].name)+'</span><b class="'+(r.a>r.b?'up':'down')+'">'+(r.b+1)+' → '+(r.a+1)+'</b></div>').join('')+'</div>':'')+
+    prio().map(c=>rows.find(r=>r.c===c)).filter(Boolean).map(row).join('')+powerHTML(pw);
   $('resRank').innerHTML=rankHTML(state.level);
   $('resWord').textContent=wordFor(up-dn,partial);
   showView('result');runCU($('view-result'));updateBadges();vibrate([60,40,60]);
-  if(up||pwUp||rankUp||achNew.length)confetti();
+  if(up||xu.length||pwUp||rankUp||achNew.length)confetti();
 }
 function touchStreak(t){if(state.lastDate!==t){state.streak=(state.lastDate&&daysBetween(state.lastDate,t)===1)?state.streak+1:1;state.lastDate=t;}}
 function wordFor(d,partial){
@@ -2081,7 +2101,7 @@ function renderHist(){
       const lv=h.lvA?CATK.filter(c=>h.lvA[c]!==h.lvB[c]).map(c=>catName(c)+' '+h.lvB[c]+' → '+h.lvA[c]).concat(h.pwA&&h.pwA.l!==h.pwB.l?['Intensywność '+h.pwB.l+' → '+h.pwA.l]:[]).join(' · ')||'Poziomy bez zmian'
         :'Poziom pompek '+h.levelBefore+' → '+h.levelAfter+(h.absLevelAfter!=null&&h.absLevelBefore!=null?' · brzuch '+h.absLevelBefore+' → '+h.absLevelAfter:'')+(h.kbLevelBefore!=null&&h.kbLevelAfter!=null?' · kettle '+h.kbLevelBefore+' → '+h.kbLevelAfter:'');
       body='<div class="hbody">'+(h.exercises||[]).map(e=>'<div class="ln"><span>'+esc(e.name)+'</span><span>'+e.sets.map(s=>s.actual==null?'–':s.actual).join(' · ')+(e.unit==='sec'?' s':'')+'</span></div>').join('')+
-        (h.type!=='test'?'<p class="tiny muted" style="margin:8px 0">'+lv+(h.setsTotal?' · serie '+h.setsDone+'/'+h.setsTotal:'')+(h.minutes&&h.v!==7?' · '+h.minutes+' min':'')+'</p>':'')+
+        (h.type!=='test'?'<p class="tiny muted" style="margin:8px 0">'+lv+(h.xA&&Object.keys(h.xA).length?' · ćwiczenia: '+Object.keys(h.xA).map(k=>(EX[k]?EX[k].name:k)+' '+(h.xB[k]+1)+' → '+(h.xA[k]+1)).join(', '):'')+(h.setsTotal?' · serie '+h.setsDone+'/'+h.setsTotal:'')+(h.minutes&&h.v!==7?' · '+h.minutes+' min':'')+'</p>':'')+
         '<button class="btn danger sm" data-del="'+i+'">'+(i===lastIdx&&h.type!=='test'?'Usuń wpis i cofnij poziom':'Usuń ten wpis')+'</button></div>';
     }
     return '<div class="hrow"><button type="button" class="hhead" data-h="'+i+'">'+head+'</button>'+body+'</div>';}).join('');
@@ -2095,6 +2115,7 @@ function delHist(i){
     if(h.lvB)CATK.forEach(c=>{if(h.lvB[c]!=null)setLv(c,h.lvB[c]);});
     else{if(h.levelBefore!=null)state.level=h.levelBefore;if(h.absLevelBefore!=null)state.absLevel=h.absLevelBefore;if(h.kbLevelBefore!=null)state.kbLevel=h.kbLevelBefore;}
     if(h.pwB)state.power={l:h.pwB.l,p:h.pwB.p};
+    if(h.xB)Object.keys(h.xB).forEach(k=>{if(h.xB[k])state.exLv[k]=h.xB[k];else delete state.exLv[k];});
     state.sessionIndex=h.sessionIndex!=null?h.sessionIndex:Math.max(0,state.sessionIndex-1);
   }
   hist.splice(i,1);openHist=-1;
