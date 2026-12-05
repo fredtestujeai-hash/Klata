@@ -3,7 +3,7 @@
 Aplikacja webowa na telefon (`index.html`), hostowana przez GitHub Pages:
 https://fredtestujeai-hash.github.io/Klata/
 
-- Codzienne wyzwanie na całe ciało, około 1,5 godziny, przerwy najwyżej 60 s.
+- Codzienne wyzwanie na całe ciało: 15, 30, 45, 60 minut albo 1,5 godziny, do wyboru na ekranie Dziś razem ze sprzętem. Przerwy najwyżej 60 s.
 - Podział czasu z kolejności priorytetów (klatka, brzuch, biceps, ramiona, plecy, dolna partia ciała), przeciąganych w Ustawieniach.
 - Ćwiczenia w blokach według sprzętu: bez sprzętu, hantle 12,5 kg, hantle 6 kg, kettlebell 25 kg, guma. Najwyżej trzy rodzaje sprzętu dziennie.
 - 84 ćwiczenia z animowanymi postaciami, wymiana ćwiczenia na losowe inne na tę samą partię.

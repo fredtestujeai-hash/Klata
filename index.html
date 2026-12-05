@@ -501,6 +501,15 @@
   .xlb .cnt{font-family:var(--cond);font-weight:700;font-size:14px;color:var(--dim)} .xlb .cnt b{font-family:var(--disp);font-size:20px;color:var(--ink)}
   .xlr{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--hair);font-family:var(--cond);font-weight:600;font-size:15px}
   .xlr:first-of-type{border-top:none} .xlr b{font-family:var(--disp);font-weight:900;font-size:18px;white-space:nowrap}
+  .setup{padding:14px 14px 14px}
+  .gch{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:9px}
+  .gc{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 2px 9px;border-radius:15px;border:1px solid var(--hair);background:rgba(255,255,255,.03);font-family:var(--cond);font-weight:700;font-size:13px;letter-spacing:.4px;line-height:1.05;color:var(--mute);text-transform:uppercase;text-align:center;transition:transform .1s,background .15s}
+  .gc:active{transform:scale(.95)}
+  .gc svg{width:30px;height:30px;opacity:.35;filter:grayscale(1)}
+  .gc .ck{position:absolute;top:5px;right:5px;width:17px;height:17px;border-radius:50%;background:var(--g-teal);color:#01272C;display:none;align-items:center;justify-content:center}
+  .gc .ck svg{width:11px;height:11px;opacity:1;filter:none}
+  .gc.on{border-color:rgba(34,216,207,.55);background:rgba(34,216,207,.1);color:var(--ink)} .gc.on>svg{opacity:1;filter:none} .gc.on .ck{display:flex}
+  .segc.tm{display:flex;width:100%;margin-top:9px} .segc.tm button{flex:1;padding:10px 0;font-size:15px}
   /* wymiana ćwiczenia */
   .exa{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
   .swp{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:11px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);font-family:var(--cond);font-weight:700;font-size:13px;letter-spacing:.7px;text-transform:uppercase;color:var(--ink-2);transition:transform .1s,background .15s}
@@ -559,6 +568,13 @@
         <button class="btn gold sm" id="retestGo">Zrób test dziś</button>
         <button class="btn ghost sm" id="retestLater">Za tydzień</button>
       </div>
+    </div>
+
+    <div class="card setup hidden" id="setupCard">
+      <div class="eyebrow dim">Sprzęt na dziś</div>
+      <div class="gch" id="gearChips"></div>
+      <div class="eyebrow dim" style="margin-top:14px">Czas</div>
+      <div class="segc tm" id="timeSeg"></div>
     </div>
 
     <div class="card hero-card" id="heroCard">
@@ -735,7 +751,7 @@
   <section id="view-info" class="hidden">
     <div class="card">
       <div class="eyebrow">Jak działa plan</div>
-      <p class="small muted">Każde <b class="ink">wyzwanie dnia trwa 1,5 godziny</b> i obejmuje całe ciało. Ile czasu dostaje partia, zależy od kolejności <b class="ink">priorytetów w Ustawieniach</b>, które przesuwasz palcem. Pierwszy priorytet dostaje najwięcej serii.</p>
+      <p class="small muted">Każde <b class="ink">wyzwanie dnia</b> obejmuje całe ciało i trwa tyle, ile wybierzesz na ekranie Dziś: 15, 30, 45, 60 minut albo 1,5 godziny. Tam też zaznaczasz sprzęt, którego dziś używasz. Przy krótkim czasie zostają ćwiczenia z Twoich najwyższych priorytetów. Ile czasu dostaje partia, zależy od kolejności <b class="ink">priorytetów w Ustawieniach</b>, które przesuwasz palcem. Pierwszy priorytet dostaje najwięcej serii.</p>
       <p class="small muted">Żeby mięśnie odpoczywały, akcent codziennie zmienia stronę: raz mocniej idą priorytety 1, 3 i 5, raz 2, 4 i 6. Co 7. dzień jest lżejsza pompa całego ciała, a co 4. tydzień lżejszy.</p>
       <p class="small muted">Ćwiczenia są ułożone <b class="ink">blokami według sprzętu</b>, więc bierzesz kettla, robisz całe, odkładasz i dopiero potem sięgasz po hantle albo gumę.</p>
       <p class="small muted">Przerwa między seriami to <b class="ink">najwyżej 60 sekund</b>. Im wyższa intensywność, tym krótsza. W tym samym czasie robisz wtedy więcej serii.</p>
@@ -764,7 +780,7 @@
   <section id="view-settings" class="hidden">
     <div class="card">
       <div class="eyebrow">Priorytety</div>
-      <p class="small muted" style="margin:6px 0 12px">Przesuń hasła w górę albo w dół. Im wyżej, tym więcej z 1,5 godziny dostaje ta partia. Okiem wyłączysz partię z planu.</p>
+      <p class="small muted" style="margin:6px 0 12px">Przesuń hasła w górę albo w dół. Im wyżej, tym więcej czasu treningu dostaje ta partia. Okiem wyłączysz partię z planu.</p>
       <div class="prl" id="prioList"></div>
     </div>
     <div class="card">
@@ -789,7 +805,8 @@
 
     <div class="card">
       <div class="eyebrow">Sprzęt</div>
-      <div class="srow" style="margin-top:4px"><div class="l">Hantle ciężkie<small>Wyłącz, jeśli nie masz pod ręką.</small></div><button type="button" class="toggle" data-gear="db12" aria-label="hantle ciężkie"></button></div>
+      <div class="srow" style="margin-top:4px"><div class="l">Bez sprzętu<small>Pompki, brzuch i inne ćwiczenia z ciężarem ciała.</small></div><button type="button" class="toggle" data-gear="bw" aria-label="bez sprzętu"></button></div>
+      <div class="srow"><div class="l">Hantle ciężkie<small>Wyłącz, jeśli nie masz pod ręką.</small></div><button type="button" class="toggle" data-gear="db12" aria-label="hantle ciężkie"></button></div>
       <div class="srow"><div class="l">Ciężar jednego</div><div class="stepper"><button type="button" data-set="dbKg" data-d="-0.5">−</button><span class="val" id="vDbKg">—</span><button type="button" data-set="dbKg" data-d="0.5">+</button></div></div>
       <div class="srow"><div class="l">Hantle lekkie</div><button type="button" class="toggle" data-gear="db6" aria-label="hantle lekkie"></button></div>
       <div class="srow"><div class="l">Ciężar jednego</div><div class="stepper"><button type="button" data-set="db6Kg" data-d="-0.5">−</button><span class="val" id="vDb6Kg">—</span><button type="button" data-set="db6Kg" data-d="0.5">+</button></div></div>
@@ -1126,7 +1143,7 @@ function saveMeta(){META.updatedAt=Date.now();rawSet(KEY_META,JSON.stringify(MET
 function saveState(){saveMeta();if(!rawSet(KEY_STATE,JSON.stringify(state)))toast('Uwaga: zapis lokalny nie działa');cloudDirty();}
 function saveHist(){saveMeta();rawSet(KEY_HIST,JSON.stringify(hist));cloudDirty();}
 function saveSession(){saveMeta();if(session)rawSet(KEY_SESSION,JSON.stringify(session));else rawDel(KEY_SESSION);cloudDirty();}
-function defaultSettings(){return {restMode:'auto',restFixedSec:60,restAdjust:0,autoRest:true,sound:true,vibe:true,wake:true,kbKg:25,dbKg:12.5,db6Kg:6,gear:{db12:true,db6:true,kb:true,band:true}};}
+function defaultSettings(){return {restMode:'auto',restFixedSec:60,restAdjust:0,autoRest:true,sound:true,vibe:true,wake:true,kbKg:25,dbKg:12.5,db6Kg:6,minutes:90,gear:{bw:true,db12:true,db6:true,kb:true,band:true}};}
 function defaultState(){return {profile:{weight:null,age:null},max:null,tests:[],level:null,absLevel:ABS_START,kbLevel:KB_START,sessionIndex:0,lastDate:null,streak:0,retestSnooze:null,settings:defaultSettings(),created:todayStr()};}
 function normalize(){
   if(!state)state=defaultState();
@@ -1139,7 +1156,8 @@ function normalize(){
   if(!state.exLv||typeof state.exLv!=='object')state.exLv={};
   if(!Array.isArray(state.prio))state.prio=PRIO_DEF.slice();
   if(!state.off){state.off={};if(state.settings.abs===false)state.off.abs=true;}
-  state.settings.gear=Object.assign({db12:true,db6:true,kb:true,band:true},state.settings.gear||{});
+  state.settings.gear=Object.assign({bw:true,db12:true,db6:true,kb:true,band:true},state.settings.gear||{});
+  if(DAY_OPTS.indexOf(state.settings.minutes)<0)state.settings.minutes=90;
   state.settings.restFixedSec=clamp(state.settings.restFixedSec,REST_MIN,REST_MAX);state.settings.restAdjust=clamp(state.settings.restAdjust,-30,30);
   if(!Array.isArray(hist))hist=[];
   if(session&&session.sets)session.sets.forEach(s=>{if(!s.unit)s.unit='reps';if(!s.eq&&EX[s.key])s.eq=EX[s.key].eq;s.cat=catOf(s);s.rest=Math.min(REST_MAX,s.rest||45);});
@@ -1637,7 +1655,7 @@ function getLv(c){return c==='chest'?(state.level||20):c==='abs'?(state.absLevel
 function setLv(c,v){if(c==='chest')state.level=v;else if(c==='abs')state.absLevel=v;else state.lv[c]=v;}
 function prio(){const p=(state.prio||[]).filter(c=>CATS[c]);PRIO_DEF.forEach(c=>{if(p.indexOf(c)<0)p.push(c);});return p;}
 function prioOn(){const p=prio().filter(c=>!(state.off&&state.off[c]));return p.length?p:prio().slice(0,1);}
-function gearOn(eq){return eq==='bw'||!state.settings.gear||state.settings.gear[eq]!==false;}
+function gearOn(eq){return !state.settings.gear||state.settings.gear[eq]!==false;}
 function gearKg(eq){const s=state.settings;return eq==='db12'?s.dbKg:eq==='db6'?s.db6Kg:eq==='kb'?s.kbKg:0;}
 function gearName(eq){const kg=gearKg(eq);return (eq==='db12'||eq==='db6')?'Hantle '+fmtKg(kg):eq==='kb'?'Kettlebell '+fmtKg(kg):GEAR[eq].n;}
 function available(k){const e=EX[k];return !!e&&gearOn(e.eq)&&!(e.unlock&&(state.level||0)<e.unlock);}
@@ -1689,7 +1707,7 @@ function restFor(target,key){
 function setWork(it,t){return it.unit==='sec'?t*(it.side?2:1)+(it.side?6:0):t*it.sp*(it.side?2:1)+(it.side?6:0);}
 function itemSecs(it){return 15+it.sets.reduce((s,t)=>s+restFor(t,it.key)+setWork(it,t),0);}
 const EXMIN={chest:5.6,bic:5.2,arms:5.6,back:6,legs:6.8,abs:3.6};  /* ile minut zajmują średnio 4 serie ćwiczenia */
-const DAY_MIN=87*60,DAY_MAX=91*60;
+const DAY_OPTS=[15,30,45,60,90],dayLen=()=>DAY_OPTS.indexOf(state.settings.minutes)>=0?state.settings.minutes:90,dayMinS=()=>(dayLen()-(dayLen()>=45?3:1.5))*60,dayMaxS=()=>(dayLen()+1)*60;
 function buildPlan(){
   const di=state.sessionIndex,dn=di%7,week=Math.floor(di/7),deload=week%4===3,notes=[],pump=dn===6;let int=pump?0.85:1;
   if(deload){int*=0.75;notes.push('Tydzień lżejszy. Mniej powtórzeń i bez technik do odmowy, żeby mięśnie i stawy dogoniły plan.');}
@@ -1698,7 +1716,7 @@ function buildPlan(){
   else if(gap>=4){int*=0.88;notes.push('Powrót po '+gap+' dniach przerwy. Dziś o 12% delikatniej.');}
   const sh=shares(di),sw=swapMap(),used=[],items=[];
   prioOn().forEach(c=>{
-    const n=clamp(Math.round(sh[c].s*88/EXMIN[c]),1,6),keys=pickKeys(c,n,di,sh[c].hi,used);
+    const n=clamp(Math.round(sh[c].s*(dayLen()-2)/(EXMIN[c]*(dayLen()<=30?0.62:1))),sh[c].r===0?1:0,6);if(!n)return;const keys=pickKeys(c,n,di,sh[c].hi,used);
     keys.forEach((k,i)=>{const slot=c+':'+i,nk=sw[slot]&&EX[sw[slot]]?sw[slot]:k;used.push(nk);items.push({slot:slot,orig:k,swapped:nk!==k,key:nk,cat:c});});
   });
   /* najwyżej trzy rodzaje sprzętu dziennie i żadnego sprzętu na jedno ćwiczenie: najmniejszy blok przenoszę do pozostałych */
@@ -1727,17 +1745,19 @@ function buildPlan(){
 function fillDay(its,sh,deload){
   its.forEach(it=>{it.sets=setsOf(it,2);});
   const tot=()=>its.reduce((s,it)=>s+itemSecs(it),0),by=c=>its.reduce((s,it)=>s+(it.cat===c?itemSecs(it):0),0);
-  const lo=deload?76*60:DAY_MIN;
+  const lo=deload?Math.round(dayLen()*0.85)*60:dayMinS();
   for(let g=0;g<160;g++){
     if(tot()>=lo)break;let best=null,need=-1e9;
     for(let extra=0;extra<4&&!best;extra++)for(const c in sh){const l=its.filter(it=>it.cat===c&&it.sets.length<it.cap+extra);if(!l.length)continue;const d=sh[c].s*lo-by(c);if(d>need){need=d;let p=l[0];l.forEach(it=>{if(it.sets.length<p.sets.length)p=it;});best=p;}}
     if(!best)break;best.sets=setsOf(best,best.sets.length+1);
   }
   for(let g=0;g<80;g++){
-    if(tot()<=DAY_MAX)break;let best=null,over=-1e9;
-    for(const c in sh){const l=its.filter(it=>it.cat===c&&it.sets.length>2);if(!l.length)continue;const d=by(c)-sh[c].s*DAY_MAX;if(d>over){over=d;let p=l[0];l.forEach(it=>{if(it.sets.length>=p.sets.length)p=it;});best=p;}}
+    if(tot()<=dayMaxS())break;let best=null,over=-1e9;
+    for(const c in sh){const l=its.filter(it=>it.cat===c&&it.sets.length>2);if(!l.length)continue;const d=by(c)-sh[c].s*dayMaxS();if(d>over){over=d;let p=l[0];l.forEach(it=>{if(it.sets.length>=p.sets.length)p=it;});best=p;}}
     if(!best)break;best.sets.pop();
   }
+  /* przy krótkim czasie odpada najpierw ostatnie ćwiczenie najniższego priorytetu */
+  while(its.length>1&&tot()>dayMaxS()){let w=its[0];its.forEach(it=>{if(sh[it.cat].r>=sh[w.cat].r)w=it;});its.splice(its.indexOf(w),1);}
 }
 function repsOf(it,t){return it.unit==='sec'?0:t*(it.side?2:1);}
 function planTotals(plan){let reps=0,sets=0,kg=0,secs=0;plan.items.forEach(it=>{secs+=itemSecs(it);it.sets.forEach(t=>{sets++;const r=repsOf(it,t);reps+=r;kg+=r*loadOf(it.key);});});return {reps:reps,sets:sets,kg:kg,min:Math.round(secs/60)};}
@@ -1769,6 +1789,21 @@ function mixHTML(plan){
   return '<div class="week-h"><span class="eyebrow dim">Podział czasu</span><span class="cnt">'+Math.round(tot)+' min</span></div><div class="mix">'+o.map(c=>'<i class="c-'+c+'" style="flex:'+plan.mins[c].toFixed(1)+'"></i>').join('')+'</div>'+
     '<div class="mixl">'+o.map(c=>'<span class="c-'+c+'"><i></i>'+catName(c)+' <b>'+Math.round(plan.mins[c])+'</b></span>').join('')+'</div>';
 }
+const GEAR_CHIPS=[['bw','Bez sprzętu',['bw']],['db12','Hantle',['db12','db6']],['kb','Kettle',['kb']],['band','Guma',['band']]];
+function renderSetup(){
+  $('gearChips').innerHTML=GEAR_CHIPS.map(g=>{const on=g[2].some(gearOn);return '<button type="button" class="gc'+(on?' on':'')+'" data-gc="'+g[0]+'" aria-pressed="'+on+'">'+gearIcon(g[0])+'<span>'+g[1]+'</span><i class="ck">'+ICON.check+'</i></button>';}).join('');
+  $('timeSeg').innerHTML=DAY_OPTS.map(m=>'<button type="button" data-min="'+m+'" class="'+(m===dayLen()?'on':'')+'">'+(m===90?'1,5 h':m+' min')+'</button>').join('');
+}
+function bindSetup(){
+  $('setupCard').addEventListener('click',e=>{
+    const g=e.target.closest('[data-gc]'),m=e.target.closest('[data-min]');if(!g&&!m)return;const s=state.settings;
+    if(g){const keys=GEAR_CHIPS.find(x=>x[0]===g.dataset.gc)[2],on=keys.some(gearOn);
+      if(on&&GEAR_CHIPS.filter(x=>x[2].some(gearOn)).length<=1)return toast('Zostaw przynajmniej jeden rodzaj sprzętu');
+      keys.forEach(k=>{s.gear[k]=!on;});}
+    if(m){if(+m.dataset.min===dayLen())return;s.minutes=+m.dataset.min;}
+    state.swaps=null;saveState();renderToday();vibrate(15);
+  });
+}
 function renderToday(){
   const t=todayStr(),doneToday=hist.filter(h=>h.date===t&&h.type!=='test');
   const lastTest=state.tests.length?state.tests[state.tests.length-1].date:null;
@@ -1776,7 +1811,7 @@ function renderToday(){
   $('retestBanner').classList.toggle('hidden',!needTest||!!session);
   if(needTest)$('retestTxt').textContent='Od ostatniego testu minęło '+daysBetween(lastTest,t)+' dni. Zrób test maksymalny, żeby plan dogonił Twoją realną siłę.';
   const showDone=doneToday.length>0&&!session&&!state.forceAgain;
-  $('doneCard').classList.toggle('hidden',!showDone);$('planBox').classList.toggle('hidden',showDone);$('dock').classList.toggle('hidden',showDone);$('heroCard').classList.toggle('hidden',showDone);
+  $('doneCard').classList.toggle('hidden',!showDone);$('setupCard').classList.toggle('hidden',showDone||!!session);if(!showDone&&!session)renderSetup();$('planBox').classList.toggle('hidden',showDone);$('dock').classList.toggle('hidden',showDone);$('heroCard').classList.toggle('hidden',showDone);
   if(showDone){
     let r=0,k=0,mn=0;doneToday.forEach(h=>{r+=repsTotal(h);k+=h.kg||0;mn+=h.minutes||0;});
     $('doneMedal').innerHTML=medalSVG();
@@ -2142,7 +2177,7 @@ function renderGuide(){
 function renderPrio(){
   const box=$('prioList'),on=prioOn(),w=on.map((c,i)=>SHARE[i]),sum=w.reduce((a,b)=>a+b,0);
   box.innerHTML=prio().map(c=>{const i=on.indexOf(c),off=!!(state.off&&state.off[c]);
-    return '<div class="pr c-'+c+(off?' off':'')+'" data-c="'+c+'"><span class="prn">'+(i>=0?i+1:'–')+'</span><span class="prt">'+CATS[c].n+(CATS[c].sub?'<small>'+CATS[c].sub+'</small>':'')+'</span><span class="prm">'+(i>=0?'~'+Math.round(w[i]/sum*90)+' min':'wyłączone')+'</span>'+
+    return '<div class="pr c-'+c+(off?' off':'')+'" data-c="'+c+'"><span class="prn">'+(i>=0?i+1:'–')+'</span><span class="prt">'+CATS[c].n+(CATS[c].sub?'<small>'+CATS[c].sub+'</small>':'')+'</span><span class="prm">'+(i>=0?'~'+Math.round(w[i]/sum*dayLen())+' min':'wyłączone')+'</span>'+
       '<button type="button" class="pre" data-off="'+c+'" aria-label="'+(off?'włącz':'wyłącz')+' '+CATS[c].n+'">'+(off?ICON.eyeoff:ICON.eye)+'</button><button type="button" class="prh" aria-label="przesuń '+CATS[c].n+', strzałki w górę i w dół">'+ICON.grip+'</button></div>';}).join('');
 }
 function savePrio(list){state.prio=list;state.swaps=null;saveState();}
@@ -2302,8 +2337,8 @@ function bindStatic(){
     else if(k==='power')state.power={l:clamp(state.power.l+d,1,10),p:0};
     saveState();renderSettings();});
   $('lvlRows').addEventListener('click',e=>{const b=e.target.closest('[data-lv]');if(!b)return;const c=b.dataset.lv;if(c==='chest'&&!state.level)return;setLv(c,clamp(getLv(c)+(+b.dataset.d),CATS[c].min,300));saveState();updateBadges();renderSettings();});
-  document.querySelectorAll('.toggle[data-gear]').forEach(b=>b.onclick=()=>{const g=state.settings.gear,k=b.dataset.gear;g[k]=g[k]===false;state.swaps=null;saveState();renderSettings();});
-  bindPrio();
+  document.querySelectorAll('.toggle[data-gear]').forEach(b=>b.onclick=()=>{const g=state.settings.gear,k=b.dataset.gear;if(g[k]!==false&&['bw','db12','db6','kb','band'].filter(q=>g[q]!==false).length<=1)return toast('Zostaw przynajmniej jeden rodzaj sprzętu');g[k]=g[k]===false;state.swaps=null;saveState();renderSettings();});
+  bindPrio();bindSetup();
   document.querySelectorAll('.toggle[data-tog]').forEach(b=>b.onclick=()=>{const k=b.dataset.tog;state.settings[k]=!state.settings[k];saveState();renderSettings();if(k==='sound'&&state.settings.sound){audioInit();beep(1);}if(k==='vibe')vibrate(60);});
   $('pfRetest').onclick=()=>openTest(true);
   $('cloudSync').onclick=()=>{toast('Synchronizuję…');cloudPull();};
