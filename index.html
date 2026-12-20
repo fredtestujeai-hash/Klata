@@ -984,6 +984,65 @@ const EX = {
   hollow:{cat:'abs',eq:'bw',unit:'sec',name:'Łódka',f:1,tag:'cały prosty brzucha',m:{abs:2},cue:'Leżysz, unieś łopatki i proste nogi, ręce za głową w przedłużeniu ciała. Lędźwie wciśnięte w podłogę. Łatwiej: ręce wzdłuż ciała albo wyżej nogi.'},
   dbCrunch:{cat:'abs',eq:'db12',one:true,name:'Spięcia z hantlem',f:0.95,r:[8,20],rest:30,tag:'góra brzucha',m:{abs:2},cue:'Leżysz, hantel oburącz na klatce. Oderwij łopatki, dociągnij żebra do bioder, sekunda napięcia, powoli w dół.'},
   dbRussian:{cat:'abs',eq:'db12',one:true,name:'Rosyjskie skręty z hantlem',f:1.4,r:[12,30],sp:1.8,rest:30,tag:'skośne, rotacja',m:{obl:2,abs:1},cue:'Siad z tułowiem odchylonym do tyłu, pięty lekko nad podłogą. Przenoś hantel z boku na bok, skręcając barki. Plecy proste. Liczysz obie strony razem.'},
+  dbSideLunge:{cat:'legs',eq:'db12',one:true,name:'Wykroki w bok z hantlem',f:0.8,r:[6,15],side:true,sp:3.2,rest:55,tag:'czworogłowe, przywodziciele, pośladki',m:{quad:2,glute:2},src:'Alternating Dumbbell Lateral Lunge',cue:'Hantel przy klatce. Szeroki krok w bok, biodra w tył, kolano nad palcami, druga noga prosta. Odepchnij się z pięty do środka.'},
+  bwSideLunge:{cat:'legs',eq:'bw',name:'Wykroki w bok',f:1.2,r:[10,25],side:true,rest:40,tag:'czworogłowe, przywodziciele',m:{quad:2,glute:1},src:'Side lunges',cue:'Szeroki krok w bok, siadasz biodrami nad jedną nogą, druga zostaje prosta. Klatka wysoko, wracasz do środka.'},
+  dbCurtsy:{cat:'legs',eq:'db12',one:true,name:'Wykrok skrzyżny z hantlem',f:0.8,r:[6,15],side:true,sp:3.2,rest:55,tag:'pośladek średni, czworogłowe',m:{glute:2,quad:1},src:'Curtsy lunges',cue:'Hantel przy klatce. Noga idzie skosem za drugą, jak przy dygnięciu. Biodra przodem, zejdź nisko i wróć.'},
+  dbStaggerRDL:{cat:'legs',eq:'db12',name:'RDL w rozkroku B',f:0.85,r:[8,15],side:true,sp:3.4,rest:55,tag:'tył ud, pośladki',m:{ham:2,glute:2},src:'B-stance RDL / Staggered-Stance RDL',cue:'Tylna stopa tylko na palcach, prawie cały ciężar na przedniej nodze. Biodra w tył, hantle wzdłuż uda, plecy proste. Całą serię jedną stroną.'},
+  dbSumoDL:{cat:'legs',eq:'db12',one:true,name:'Martwy ciąg sumo z hantlem',f:1.3,r:[10,22],sp:3,rest:50,tag:'pośladki, przywodziciele, tył ud',m:{glute:2,ham:1,quad:1},src:'Dumbbell Sumo Deadlift',cue:'Stopy bardzo szeroko, palce na zewnątrz, hantel pionowo między nogami. Biodra w tył, plecy proste, wstań, ściskając pośladki.'},
+  dbSumoSquat:{cat:'legs',eq:'db12',one:true,name:'Przysiad sumo z hantlem',f:1.25,r:[10,22],sp:3.2,rest:50,tag:'przywodziciele, pośladki',m:{quad:2,glute:2},src:'Dumbbell Sumo Squat',cue:'Szeroki rozkrok, kolana w linii palców. Hantel zwisa pionowo między nogami. Zejdź głęboko, tułów prosto.'},
+  dbGobletPulse:{cat:'legs',eq:'db12',one:true,name:'Przysiad goblet z pulsowaniem',f:1.3,r:[12,25],sp:2.2,rest:45,tag:'czworogłowe, wytrzymałość',m:{quad:2,glute:1},src:'Dumbbell Goblet Squat Pulses',cue:'Hantel przy klatce, zostajesz w dolnej połowie przysiadu i pulsujesz kilka centymetrów w górę i w dół. Bez prostowania nóg.'},
+  kbSumoPulse:{cat:'legs',eq:'kb',name:'Przysiad sumo z kettlem, pulsowanie',f:1.2,r:[12,25],sp:2.2,rest:45,tag:'przywodziciele, pośladki',m:{quad:2,glute:2},src:'Sumo squat pulses',cue:'Szeroki rozkrok, kettle zwisa między nogami. Zostań nisko i pulsuj, ciężar na piętach.'},
+  dbCalf:{cat:'legs',eq:'db12',name:'Wspięcia na palce z hantlami',f:1.3,r:[12,25],side:true,sp:2.4,rest:35,tag:'łydki',m:{calf:2},src:'Dumbbell Standing Calf Raise',cue:'Stoisz na jednej nodze, najlepiej na stopniu, hantle w dłoniach. Wysoko na palce, sekunda na górze, powoli w dół.'},
+  dbFwdLunge:{cat:'legs',eq:'db12',name:'Wykroki w przód z hantlami',f:0.8,r:[6,15],side:true,sp:3.2,rest:55,tag:'czworogłowe, pośladki',m:{quad:2,glute:1},src:'Alternating Dumbbell Forward Lunge',cue:'Długi krok w przód, tylne kolano tuż nad podłogą, przednie nad kostką. Odepchnij się przednią nogą do stania.'},
+  dbSplitSquat:{cat:'legs',eq:'db12',name:'Przysiad w rozkroku z hantlami',f:0.85,r:[6,15],side:true,sp:3.2,rest:55,tag:'czworogłowe, pośladki',m:{quad:2,glute:2},src:'Dumbbell Split Squat',cue:'Stoisz w wykroku i nie ruszasz stóp. Opuszczaj tylne kolano pionowo w dół i wracaj. Całą serię jedną nogą.'},
+  dbGobletCalf:{cat:'legs',eq:'db12',one:true,name:'Przysiad goblet ze wspięciem',f:1.0,r:[8,18],sp:3.6,rest:50,tag:'nogi, łydki',m:{quad:2,calf:2,glute:1},src:'Dumbbell Goblet Squat + Calf Raise',cue:'Przysiad z hantlem przy klatce, a po wstaniu od razu wspięcie na palce. Jeden ruch to jedno powtórzenie.'},
+  dbGluteBridge:{cat:'legs',eq:'db12',one:true,name:'Mostek biodrowy z hantlem',f:1.4,r:[12,25],rest:40,tag:'pośladki',m:{glute:2,ham:1},src:'Dumbbell Glute Bridge',cue:'Leżysz, hantel na biodrach. Wypchnij biodra w górę, na górze 2 sekundy ścisku pośladków.'},
+  dbFrontSquat:{cat:'legs',eq:'db12',name:'Przysiad z hantlami na barkach',f:1.1,r:[8,18],sp:3.2,rest:55,tag:'czworogłowe, core',m:{quad:2,glute:1,abs:1},src:'Dumbbell Front Squat',cue:'Hantle oparte na barkach, łokcie wysoko. Głęboki przysiad z wyprostowanym tułowiem.'},
+  bwSquat:{cat:'legs',eq:'bw',name:'Przysiad',f:2.0,r:[15,40],sp:2.4,rest:40,tag:'czworogłowe, pośladki',m:{quad:2,glute:1},src:'Squat set',cue:'Stopy na szerokość barków, ręce w przód. Biodra w tył i w dół poniżej kolan, pięty na ziemi.'},
+  bwReverseLunge:{cat:'legs',eq:'bw',name:'Zakroki',f:1.3,r:[10,25],side:true,rest:40,tag:'czworogłowe, pośladki',m:{quad:2,glute:1},src:'Reverse lunges / Stepback lunges',cue:'Krok w tył, tylne kolano tuż nad podłogą, ciężar na przedniej pięcie. Wróć do stania.'},
+  bwLungeKnee:{cat:'legs',eq:'bw',name:'Zakrok z wyprowadzeniem kolana',f:1.0,r:[8,20],side:true,sp:3.2,rest:40,tag:'nogi, równowaga',m:{quad:2,glute:1,abs:1},src:'Lunge knee drives',cue:'Zakrok, a ze wstawania tylne kolano idzie mocno w górę do pasa. Całą serię jedną nogą.'},
+  bwSquatKnee:{cat:'legs',eq:'bw',name:'Przysiad z kolanem w górę',f:1.4,r:[10,25],sp:3,rest:40,tag:'nogi, brzuch',m:{quad:2,abs:1},src:'Squat knee drive',cue:'Przysiad, a na górze kolano do pasa, raz jedno, raz drugie. Brzuch napięty.'},
+  gluteKick:{cat:'legs',eq:'bw',name:'Odrzut nogi w klęku podpartym',f:1.5,r:[12,30],side:true,sp:2,rest:30,tag:'pośladki',m:{glute:2},src:'Glute kickbacks',cue:'Klęk podparty, plecy płasko. Zgięta noga idzie piętą w sufit, na górze ścisk pośladka. Bez wyginania lędźwi.'},
+  bridgeMarch:{cat:'legs',eq:'bw',name:'Mostek z marszem',f:1.4,r:[10,30],sp:2.4,rest:35,tag:'pośladki, core',m:{glute:2,ham:1,abs:1},src:'Glute bridge marches',cue:'Trzymasz mostek z biodrami wysoko i na zmianę unosisz kolana. Biodra nie opadają ani nie kołyszą się.'},
+  dbHighPull:{cat:'back',eq:'db12',name:'Dynamiczne podciąganie hantli',f:1.0,r:[8,18],rest:50,tag:'kapturowy, barki, moc',m:{trap:2,delt:1,glute:1},src:'Dumbbell High Pull',cue:'Lekki opad z hantlami przy kolanach. Wybuchowy wyprost bioder i łokcie wysoko w górę, hantle do klatki. Wracaj kontrolowanie.'},
+  dbGorillaRow:{cat:'back',eq:'db12',name:'Wiosłowanie gorilla',f:0.9,r:[6,15],side:true,rest:50,tag:'najszerszy, środek pleców',m:{lat:2,trap:1,bi:1},src:'Dumbbell Gorilla Row',cue:'Szeroki rozkrok, głęboki opad, hantle na podłodze między stopami. Na zmianę przyciągaj jeden hantel do biodra, drugi zostaje na ziemi.'},
+  dbRDLRow:{cat:'back',eq:'db12',name:'RDL z wiosłowaniem',f:0.9,r:[8,15],sp:4.5,rest:55,tag:'plecy, tył ud',m:{lat:2,ham:2,low:1},src:'RDL and row',cue:'Zejdź jak w martwym ciągu rumuńskim, na dole przyciągnij hantle do bioder, opuść i wstań. Plecy cały czas proste.'},
+  dbAltRow:{cat:'back',eq:'db12',name:'Wiosłowanie naprzemienne w opadzie',f:1.1,r:[8,18],sp:2.6,rest:50,tag:'środek pleców',m:{lat:2,trap:1,bi:1},src:'Alternating Dumbbell Bent-Over Row',cue:'Opad z hantlami. Na zmianę przyciągasz jeden do biodra, drugi zostaje nisko. Tułów nie kręci się. Liczysz obie strony razem.'},
+  dbLungeRow:{cat:'back',eq:'db12',one:true,name:'Wiosłowanie w wykroku',f:0.85,r:[8,15],side:true,rest:50,tag:'najszerszy, stabilizacja',m:{lat:2,glute:1},src:'Lunge row',cue:'Wykrok, tułów pochylony, wolna dłoń na przednim udzie. Przyciągnij hantel do biodra, łokieć blisko ciała.'},
+  dbSingleRow:{cat:'back',eq:'db12',one:true,name:'Wiosłowanie hantlem jednorącz',f:1.1,r:[8,18],side:true,rest:45,tag:'najszerszy grzbietu',m:{lat:2,bi:1},src:'Single arm row',cue:'Wykrok, plecy proste i pochylone. Ciągnij łokieć do kieszeni, na górze ściśnij łopatkę, opuść do pełnego wyprostu.'},
+  kbDLUpright:{cat:'back',eq:'kb',name:'Martwy ciąg z podciągnięciem kettla',f:1.0,r:[8,16],sp:4,rest:55,tag:'kapturowy, pośladki, barki',m:{trap:2,glute:1,delt:1},src:'Deadlift upright row',cue:'Martwy ciąg z kettlem, a po wstaniu podciągnij go do mostka, łokcie wysoko. Opuść i zejdź.'},
+  kbClean:{cat:'back',eq:'kb',name:'Zarzut kettla jednorącz',f:0.9,r:[6,15],side:true,rest:50,tag:'moc, plecy, pośladki',m:{trap:1,glute:2,low:1},src:'Swing clean',cue:'Kettle między nogami, wyprost bioder i ciągniesz go blisko ciała do pozycji przy barku. Kettle owija się wokół dłoni, nie uderza w przedramię.'},
+  dbSqueezePress:{cat:'chest',eq:'db12',name:'Wyciskanie hantli ściśniętych',f:1.0,r:[8,20],rest:50,tag:'środek klatki',m:{pec:2,tri:1},src:'Squeeze presses',cue:'Leżysz, hantle dociśnięte do siebie nad klatką przez cały ruch. Ściskasz je mocno i wyciskasz. Klatka pali od środka.'},
+  dbAltFloorPress:{cat:'chest',eq:'db12',name:'Wyciskanie naprzemienne leżąc',f:1.1,r:[8,20],sp:2.6,rest:50,tag:'klatka, stabilizacja',m:{pec:2,tri:1},src:'Alternating Dumbbell Floor Press',cue:'Leżysz, oba hantle w górze. Opuszczasz jeden, wyciskasz, potem drugi. Ręka w górze trzyma napięcie. Liczysz obie strony razem.'},
+  pushupRow:{cat:'chest',eq:'db12',pu:true,name:'Pompka z wiosłowaniem',f:0.55,r:[5,15],sp:4,rest:55,tag:'klatka, plecy, brzuch',m:{pec:2,lat:1,abs:1},src:'Push-up row',cue:'Pompka na hantlach, na górze wiosłujesz jednym, potem drugim. Stopy szeroko, biodra nieruchome.'},
+  pushupTap:{cat:'chest',eq:'bw',pu:true,name:'Pompka z dotknięciem barku',f:0.75,r:[6,20],sp:3.2,rest:50,tag:'klatka, stabilizacja barków',m:{pec:2,tri:1,abs:1},src:'Pushup shoulder taps',cue:'Pompka, a na górze dotknij dłonią przeciwnego barku, raz jedną, raz drugą. Biodra się nie kołyszą.'},
+  dbArnold:{cat:'arms',eq:'db12',name:'Wyciskanie Arnolda',f:0.75,r:[6,15],sp:3.4,rest:55,tag:'barki ze wszystkich stron',m:{delt:2,tri:1},src:'Arnold press',cue:'Hantle przed twarzą, dłonie do siebie. W trakcie wyciskania obracasz je na zewnątrz i rozkładasz łokcie. Wracasz tą samą drogą.'},
+  dbAltPress:{cat:'arms',eq:'db12',name:'Wyciskanie naprzemienne nad głowę',f:0.9,r:[6,16],rest:50,tag:'barki, triceps',m:{delt:2,tri:1},src:'Alternating Dumbbell Shoulder Press',cue:'Oba hantle przy barkach, wyciskasz na zmianę jeden i drugi. Brzuch napięty, tułów się nie przechyla.'},
+  dbPushPress:{cat:'arms',eq:'db12',name:'Wyciskanie hantli z podbiciem',f:0.95,r:[6,15],rest:55,tag:'barki, moc',m:{delt:2,tri:1,quad:1},src:'Dumbbell Push Press',cue:'Krótkie ugięcie kolan i dynamiczny wyprost, który wypycha hantle nad głowę. Opuszczaj wolno do barków.'},
+  dbUpright:{cat:'arms',eq:'db12',name:'Podciąganie hantli do brody',f:1.0,r:[8,18],rest:45,tag:'barki, kapturowy',m:{delt:2,trap:1},src:'Dumbbell Upright Row',cue:'Hantle przed udami. Prowadź łokcie wysoko na boki, dłonie do mostka. Bez bujania.'},
+  dbSideFront:{cat:'arms',eq:'db6',name:'Unoszenie bokiem i przodem',f:0.9,r:[8,16],sp:4.5,rest:40,tag:'przód i bok barków',m:{delt:2},src:'Side Raise + Front Raise',cue:'Raz unoszenie w bok do barków, raz w przód do oczu. Jedna para to jedno powtórzenie.'},
+  dbCleanPress:{cat:'arms',eq:'db12',one:true,name:'Zarzut i wyciskanie hantla',f:0.75,r:[6,15],side:true,sp:3.6,rest:55,tag:'barki, całe ciało',m:{delt:2,tri:1,glute:1},src:'Alternating Dumbbell Clean & Press',cue:'Hantel przy kolanie, wybuchowy wyprost bioder, łapiesz go przy barku i od razu wyciskasz nad głowę.'},
+  kbCleanPress:{cat:'arms',eq:'kb',name:'Zarzut i wyciskanie kettla',f:0.5,r:[4,10],side:true,sp:4,rest:60,tag:'barki, całe ciało',m:{delt:2,tri:1,glute:1},src:'Clean and press',cue:'Zarzut kettla do barku, chwila stabilizacji i wyciskanie nad głowę. Opuść do barku, potem między nogi.'},
+  kbHalo:{cat:'arms',eq:'kb',name:'Halo z kettlem',f:0.7,r:[6,15],side:true,sp:3,rest:40,tag:'barki, core',m:{delt:2,abs:1},src:'Kettlebell halo',cue:'Kettle do góry dnem za rogi. Prowadź go ciasno wokół głowy, łokcie blisko. Brzuch napięty, tułów się nie wygina. Na stronę liczysz pełne koła.'},
+  dbZottman:{cat:'bic',eq:'db12',name:'Uginanie Zottmana',f:0.75,r:[6,14],sp:3.6,rest:45,tag:'biceps, przedramię',m:{bi:2,fore:2},src:'Dumbbell Zottman Curl',cue:'W górę dłonie do przodu, na górze obróć je w dół i opuszczaj wolno nachwytem. Mocne przedramiona i biceps.'},
+  dbAltCurl:{cat:'bic',eq:'db12',name:'Uginanie naprzemienne',f:1.0,r:[8,18],sp:2.6,rest:45,tag:'biceps',m:{bi:2},src:'Bicep curl',cue:'Na zmianę jedna i druga ręka, łokcie przy bokach. Druga ręka czeka wyprostowana. Liczysz obie strony razem.'},
+  dbStepbackCurl:{cat:'bic',eq:'db12',name:'Zakrok z uginaniem',f:0.8,r:[6,15],sp:4,rest:45,tag:'biceps, nogi',m:{bi:2,quad:1},src:'Stepback curl',cue:'Zakrok, w dolnej pozycji ugnij hantle do barków, opuść i wróć do stania. Nogi na zmianę.'},
+  plankTap:{cat:'abs',eq:'bw',name:'Deska z dotykaniem barków',f:1.6,r:[12,40],sp:1.6,tag:'brzuch, stabilizacja',m:{abs:2,obl:1},src:'Plank shoulder tap',cue:'Podpór na prostych rękach, stopy szerzej. Dotykasz dłonią przeciwnego barku na zmianę, biodra nieruchome. Liczysz każde dotknięcie.'},
+  heelTaps:{cat:'abs',eq:'bw',name:'Dotykanie pięt',f:2.0,r:[16,40],sp:1.3,tag:'skośne',m:{obl:2,abs:1},src:'Heel Taps',cue:'Leżysz, kolana ugięte, łopatki nad podłogą. Sięgasz dłonią do pięty raz z jednej, raz z drugiej strony. Liczysz każde dotknięcie.'},
+  straightArmCrunch:{cat:'abs',eq:'bw',name:'Spięcia z prostymi rękami',f:1.6,r:[12,35],tag:'góra brzucha',m:{abs:2},src:'Straight Arm Crunches',cue:'Leżysz, ręce proste przed sobą. Sięgaj dłońmi za kolana, odrywając łopatki, i wracaj powoli.'},
+  kickouts:{cat:'abs',eq:'bw',name:'Wyrzuty nóg w siadzie',f:1.4,r:[10,30],sp:2.2,tag:'dół brzucha',m:{abs:2},src:'Kickouts',cue:'Siad, dłonie za sobą, tułów odchylony. Przyciągasz kolana do klatki i wyprostowujesz nogi nad podłogą, bez dotykania ziemi.'},
+  hipDips:{cat:'abs',eq:'bw',name:'Deska bokiem z opadaniem bioder',f:1.2,r:[8,25],side:true,sp:2.4,tag:'skośne',m:{obl:2},src:'Hip dips',cue:'Deska bokiem na przedramieniu. Opuść biodra prawie do podłogi i wypchnij je wysoko. Całą serię jedną stroną.'},
+  handElbowPlank:{cat:'abs',eq:'bw',name:'Deska z łokci na dłonie',f:0.9,r:[6,20],sp:3.2,tag:'brzuch, barki, triceps',m:{abs:2,tri:1},src:'Hand to elbow planks',cue:'Z deski na przedramionach przechodzisz na proste ręce, jedna dłoń, potem druga, i wracasz. Biodra nie kołyszą się.'},
+  hollowFlutter:{cat:'abs',eq:'bw',name:'Łódka z nożycami',f:2.0,r:[16,40],sp:1,tag:'cały prosty brzucha',m:{abs:2},src:'Hollow flutter kicks',cue:'Pozycja łódki, lędźwie w podłodze, i szybkie małe ruchy nóg góra i dół. Liczysz każdy ruch jednej nogi.'},
+  circleCrunch:{cat:'abs',eq:'bw',name:'Spięcia z krążeniem',f:1.2,r:[8,24],sp:3,tag:'prosty i skośne',m:{abs:2,obl:1},src:'Circle crunch',cue:'Unosisz łopatki i zataczasz tułowiem małe koło: w bok, w górę, w drugi bok, w dół. Kierunek zmieniasz co powtórzenie.'},
+  legLiftCrunch:{cat:'abs',eq:'bw',name:'Spięcia z nogami w górze',f:1.3,r:[10,28],tag:'cały brzuch',m:{abs:2},src:'Leg lift crunch',cue:'Leżysz, nogi uniesione. Jednocześnie odrywasz łopatki i podnosisz biodra, łącząc żebra z miednicą.'},
+  overheadSideBend:{cat:'abs',eq:'db6',one:true,name:'Skłony boczne z hantlem nad głową',f:1.0,r:[8,20],side:true,rest:30,tag:'skośne, talia',m:{obl:2,delt:1},src:'Overhead side bends',cue:'Hantel oburącz nad głową, ręce proste. Skłon w bok bez skrętu, powrót siłą boku. Całą serię w jedną stronę.'},
+  overheadMarch:{cat:'abs',eq:'db6',one:true,name:'Marsz z hantlem nad głową',f:1.6,r:[12,30],sp:2,rest:30,tag:'brzuch, barki',m:{abs:2,delt:1},src:'Overhead double march',cue:'Hantel oburącz nad głową, ręce proste. Unosisz kolana na zmianę do pasa, żebra w dół, bez wyginania pleców.'},
+  twistPunch:{cat:'abs',eq:'bw',name:'Skręt z ciosem',f:2.0,r:[16,40],sp:1.2,tag:'skośne, kondycja',m:{obl:2,delt:1},src:'Twist punch',cue:'Gardę trzymasz przy brodzie i zadajesz ciosy w przód na zmianę, obracając tułów i tylną stopę. Szybko, brzuch napięty.'},
+  kbRussian:{cat:'abs',eq:'kb',name:'Rosyjskie skręty z kettlem',f:1.1,r:[10,26],sp:2,rest:30,tag:'skośne',m:{obl:2,abs:1},src:'Russian twist',cue:'Siad z tułowiem odchylonym, kettle za rogi przy klatce. Przenoś go z boku na bok, skręcając barki. Liczysz obie strony razem.'},
+  kbWoodchop:{cat:'abs',eq:'kb',name:'Drwal z kettlem',f:0.7,r:[6,15],side:true,rest:30,tag:'rotacja, skośne',m:{obl:2,abs:1},src:'Wood chop',cue:'Kettle oburącz za rogi. Z góry nad barkiem tnij po skosie w dół do przeciwnego kolana, obracając tylną stopę. Wracaj wolniej.'},
+  kbAroundWorld:{cat:'abs',eq:'kb',name:'Kettle dookoła tułowia',f:1.0,r:[6,16],side:true,sp:2.6,rest:30,tag:'brzuch, chwyt',m:{abs:2,obl:1},src:'Around the world swings',cue:'Przekładasz kettle z ręki do ręki wokół pasa, z przodu i za plecami. Biodra nieruchome. Na stronę liczysz pełne okrążenia.'},
+  dbFarmerMarch:{cat:'abs',eq:'db12',name:'Marsz farmera z hantlami',f:1.4,r:[12,30],side:true,sp:2,rest:35,tag:'brzuch, chwyt, kapturowy',m:{abs:1,obl:1,trap:1,fore:2},src:'Dumbbell Farmer March',cue:'Hantle przy bokach, wyprostowana sylwetka. Unoś kolana na zmianę do pasa, barki nisko i poziomo. Liczysz kroki jednej nogi.'},
   bandChop:{cat:'abs',eq:'band',name:'Drwal z gumą',f:0.9,r:[10,20],side:true,tag:'rotacja, skośne',m:{obl:2,abs:1},cue:'Przydepnij gumę jedną stopą, chwyć oburącz. Prowadź ręce po skosie z dołu ponad przeciwny bark, skręcając tułów. Biodra stabilne, wracaj wolno.'}
 };
 const CATS={
@@ -1006,6 +1065,19 @@ const POOL={
   legs:{hi:['kbGoblet','dbBulgarian','dbRDL','kbSLDL','dbSquat','dbLunge','dbThruster'],lo:['kbSwing','kbBridge','kbCalf','bandSquat','wallSit']},
   arms:{hi:['dbPress','dbOverhead','kbPress','chairDip','pike'],lo:['dbLateral','bandTri','dbRear','dbSkull','bandLateral','dbFront','dbKickback','bandUpright']}
 };
+/* nowe ćwiczenia z kanału FitCircuits do pul: hi to ciężkie, lo to pompa */
+POOL.legs.hi.push('dbFrontSquat','dbStaggerRDL','dbSumoDL','dbSplitSquat','dbFwdLunge','dbSideLunge','dbCurtsy','dbGobletCalf');
+POOL.legs.lo.push('dbSumoSquat','dbGobletPulse','kbSumoPulse','dbCalf','dbGluteBridge','bwSquat','bwReverseLunge','bwSideLunge','bwLungeKnee','bwSquatKnee','gluteKick','bridgeMarch');
+POOL.back.hi.push('dbRDLRow','dbGorillaRow','dbSingleRow','dbAltRow','kbClean','kbDLUpright');
+POOL.back.lo.push('dbHighPull','dbLungeRow');
+POOL.chest.hi.push('dbSqueezePress','pushupRow','dbAltFloorPress');
+POOL.chest.lo.push('pushupTap');
+POOL.arms.hi.push('dbArnold','dbPushPress','dbAltPress','dbCleanPress','kbCleanPress');
+POOL.arms.lo.push('dbUpright','dbSideFront','kbHalo');
+POOL.bic.hi.push('dbZottman','dbAltCurl');
+POOL.bic.lo.push('dbStepbackCurl');
+POOL.abs.hi.push('kbWoodchop','kbRussian','overheadSideBend','dbFarmerMarch','legLiftCrunch','handElbowPlank');
+POOL.abs.lo.push('plankTap','heelTaps','straightArmCrunch','kickouts','hipDips','hollowFlutter','circleCrunch','overheadMarch','twistPunch','kbAroundWorld');
 const GEAR={bw:{n:'Bez sprzętu'},db12:{n:'Hantle'},db6:{n:'Hantle lekkie'},kb:{n:'Kettlebell'},band:{n:'Guma'}};
 const PRIO_DEF=['chest','abs','bic','arms','back','legs'],SHARE=[26,21,17,14,12,10];
 const RETEST_DAYS=14, ABS_START=12, KB_START=12, REST_MAX=60, REST_MIN=15;
@@ -1284,6 +1356,83 @@ const SEG_SIDE=[['Sf','Ef','far'],['Ef','Wf','far'],['Pf','Kf','far'],['Kf','Ff'
 const SEG_FRONT=[['PL','KL','lb'],['KL','FL','lb'],['PR','KR','lb'],['KR','FR','lb'],['PL','PR','hip'],['Nk','Pc','tor'],['SL','SR','sh'],['SL','EL','lb'],['EL','WL','lb'],['SR','ER','lb'],['ER','WR','lb']];
 const FIGDEF={};
 /* ćwiczenia z hantlami, gumą i kettlem dodane w wersji „wyzwanie dnia” */
+/* ćwiczenia z kanału FitCircuits: wiele z nich to warianty istniejących postaci z innym sprzętem */
+function quad(K,F){
+  const P=[64,63.5],S=[92,62],Pf=vadd(P,DEPTH),Sf=vadd(S,DEPTH),a=ik(S,[93,84.5],UA2,FA2,vadd(S,[6,8])),af=ik(Sf,[90.5,82.7],UA2,FA2,vadd(Sf,[6,8]));
+  return {Hd:[102,59.5],Nk:S,Pc:P,Sn:S,Sf:Sf,En:a.m,Wn:a.e,Ef:af.m,Wf:af.e,Pn:P,Pf:Pf,Kn:K||[64,84],Fn:F||[44,85],Kf:[61.5,82.2],Ff:[41.5,83.2]};
+}
+function figMore(key){
+  const sd=(frames,seq,x)=>Object.assign({view:'side',segs:SEG_SIDE,frames:frames,seq:seq,floor:86.5,head:6,vb:'34 -3 92 92'},x||{});
+  const fr=(frames,seq,x)=>Object.assign({view:'front',segs:SEG_FRONT,frames:frames,seq:seq,floor:86.5,head:6,vb:'34 -3 92 92'},x||{});
+  const al=(base,x)=>{const b=figDef(base);return b?Object.assign({},b,{cat:undefined,L:undefined},x||{}):null;};
+  const PP=[{to:1,t:.9,hold:.3},{to:0,t:1.1,hold:.2}],ALT4=[{to:1,t:.6,hold:.25},{to:0,t:.5,hold:.1},{to:2,t:.6,hold:.25},{to:0,t:.5,hold:.1}],TALL='30 -19 100 107',LY='34 40 94 50';
+  const pair=(t,s)=>[{t:t,at:'Wf',s:s,far:1},{t:t,at:'Wn',s:s}],two=s=>[{t:'x',at:'WL',s:s},{t:'x',at:'WR',s:s}],one=(at,s,rot)=>[{t:'x',at:at||'WL',s:s||1,off:[2,1],rot:rot}];
+  const pk=k=>pushPose({F:[47,82],Wn:[118,82],arm:k||32.5});
+  const hinge=k=>sideBody(Object.assign({P:[71,53],lean:62,Fn:[84,86]},k||{}));
+  const lunge=k=>sideBody(Object.assign({P:[74,61],lean:5,Fn:[90,86],Ff:[52,83],kf:[8,14]},k||{}));
+  const knee=p=>Object.assign({},p,{Kn:vadd(p.Pn,[19.5,-4]),Fn:vadd(p.Pn,[21,16])});
+  const gob={WL:[78,30],WR:[82,30],EL:[70,40],ER:[90,40]},sumo=(c,h)=>standFront(Object.assign({crouch:c,FL:[63,86],FR:[97,86],KL:c?[59,58+c*.6]:null,KR:c?[101,58+c*.6]:null},h));
+  const shift=(p,dx)=>shiftPose(p,['Hd','Nk','Pc','SL','SR','EL','ER','WL','WR','PL','PR'],[dx,0]);
+  switch(key){
+    case 'dbSideLunge':case 'bwSideLunge':{const a=standFront(gob),b=standFront(Object.assign({crouch:12,FL:[58,86],FR:[97,86],KL:[58,68],KR:[89,71]},gob));const L=shift(b,-8);L.KL=[58,68];L.FL=[58,86];L.KR=[88,71];L.FR=[97,86];
+      return fr([a,L,a,mirrorPose(L)],ALT4,key==='dbSideLunge'?{gear:one('WL',1,90)}:{});}
+    case 'dbCurtsy':{const a=standFront(gob),b=standFront(Object.assign({crouch:10,FL:[73,86],KL:[70,68],FR:[66,83],KR:[79,74]},gob));return fr([a,b,a,mirrorPose(b)],ALT4,{gear:one('WL',1,90)});}
+    case 'dbSumoDL':case 'dbSumoSquat':case 'kbSumoPulse':{const h0={WL:[78,72],WR:[82,72]},h1={WL:[78,84],WR:[82,84]},a=sumo(0,{WL:[78,70],WR:[82,70]}),b=sumo(key==='dbSumoDL'?13:18,key==='dbSumoDL'?h1:h0);
+      const g=key==='kbSumoPulse'?{bell:{m:'line',at:'WR'}}:{gear:one('WL',1,90)};return fr(key==='kbSumoPulse'?[sumo(12,h0),sumo(18,h0)]:[a,b],key==='kbSumoPulse'?[{to:1,t:.5},{to:0,t:.5}]:PP,g);}
+    case 'dbGobletPulse':return fr([sumo(12,gob),sumo(17,gob)],[{to:1,t:.45},{to:0,t:.45}],{gear:one('WL',1,90)});
+    case 'dbCalf':return al('kbCalf',{bell:null,gear:pair('x',1)});
+    case 'dbFwdLunge':case 'dbSplitSquat':return al('dbLunge');
+    case 'bwReverseLunge':return al('dbLunge',{gear:null});
+    case 'dbFrontSquat':{const t=figDef('dbThruster');return sd([t.frames[1],t.frames[0]],PP,{mus:'quad',gear:pair('x',1)});}
+    case 'bwSquat':return sd([sideBody({Wn:[82,44]}),sideBody({P:[68,66],lean:30,Wn:[108,42],hn:[8,4]})],PP,{mus:'quad'});
+    case 'dbGobletCalf':{const g={wt:[7,8],hn:[3,12]},b=sideBody(Object.assign({P:[69,66],lean:22},g)),a=sideBody(g),u=sideBody(Object.assign({P:[81,42.6],Fn:[81,82.8],Ff:[78,82]},g));return sd([b,a,u],[{to:1,t:.9},{to:2,t:.4,hold:.3},{to:0,t:1.1,hold:.1}],{mus:'quad',gear:[{t:'p',at:'Wn',s:1}]});}
+    case 'dbGluteBridge':return al('kbBridge',{bell:null,gear:[{t:'x',at:'Pc',s:1,off:[-1,-8]}]});
+    case 'bridgeMarch':{const b=figDef('kbBridge'),t=b.frames[1],u=Object.assign({},t,{Kn:vadd(t.Pn,[-4,-19.5]),Fn:vadd(t.Pn,[11,-22])});return Object.assign({},b,{cat:undefined,L:undefined,bell:null,frames:[t,u],seq:[{to:1,t:.5,hold:.3},{to:0,t:.5,hold:.2}]});}
+    case 'bwLungeKnee':return sd([lunge({Wn:[86,44]}),knee(sideBody({Wn:[84,44]}))],[{to:1,t:.7,hold:.3},{to:0,t:.8,hold:.1}],{mus:'quad'});
+    case 'bwSquatKnee':return sd([sideBody({P:[68,66],lean:30,Wn:[96,34],hn:[8,4]}),knee(sideBody({Wn:[90,22],hn:[8,4]}))],[{to:1,t:.6,hold:.2},{to:0,t:.7,hold:.1}],{mus:'quad'});
+    case 'gluteKick':return sd([quad(),quad([46,57],[27,49])],[{to:1,t:.6,hold:.3},{to:0,t:.7,hold:.1}],{vb:'20 34 100 56',lying:true,mus:'glute'});
+    case 'dbHighPull':return sd([sideBody({P:[73,54],lean:30,Wn:[90,67]}),sideBody({Wn:[90,21],hn:[-6,-9]})],[{to:1,t:.45,hold:.25},{to:0,t:1,hold:.2}],{mus:'back',m4:1,gear:pair('p',1)});
+    case 'dbGorillaRow':{const q={P:[70,52],lean:72,Fn:[86,86],Ff:[80,86]},b=sideBody(Object.assign({Wn:[95,79]},q)),u=sideBody(Object.assign({Wn:[84,52],hn:[-7,-9],Wf:vadd([95,79],DEPTH)},q)),v=sideBody(Object.assign({Wn:[95,79],Wf:[82,50],hf:[-7,-9]},q));return sd([b,u,b,v],ALT4,{mus:'back',m3:1,gear:pair('x',1)});}
+    case 'dbRDLRow':{const r=figDef('dbRDL');return sd([r.frames[0],r.frames[1],sideBody({P:[67,52],lean:66,Wn:[82,50],hn:[-7,-9]})],[{to:1,t:1.2},{to:2,t:.6,hold:.3},{to:1,t:.7},{to:0,t:1,hold:.2}],{mus:'back',gear:pair('x',1)});}
+    case 'dbAltRow':{const u=hinge({Wn:[84,49],hn:[-7,-9],Wf:vadd([97,64],DEPTH)}),v=hinge({Wf:[82,47],hf:[-7,-9]});return sd([hinge(),u,hinge(),v],ALT4,{mus:'back',m3:1,gear:pair('x',1)});}
+    case 'dbLungeRow':{const q={P:[72,60],lean:40,Fn:[92,86],Ff:[52,83],kf:[8,14],Wf:[88,62]};return sd([sideBody(Object.assign({Wn:[98,76]},q)),sideBody(Object.assign({Wn:[82,58],hn:[-7,-9]},q))],[{to:1,t:.7,hold:.35},{to:0,t:.9,hold:.15}],{mus:'back',m3:1,gear:[{t:'x',at:'Wn',s:1}]});}
+    case 'dbSingleRow':return al('kbRow',{bell:null,gear:[{t:'x',at:'Wn',s:1}]});
+    case 'kbDLUpright':{const d=figDef('kbDeadlift');return sd([d.frames[0],d.frames[1],sideBody({Wn:[86,25],hn:[-6,-9]})],[{to:1,t:1},{to:2,t:.6,hold:.3},{to:1,t:.6},{to:0,t:1,hold:.2}],{mus:'glute',m4:1,bell:{m:'line'}});}
+    case 'kbClean':{const s=figDef('kbSwing').frames[0],r=figDef('kbPress').frames[0];return sd([s,r],[{to:1,t:.6,hold:.5},{to:0,t:.8,hold:.2}],{mus:'glute',bell:{m:'rack'},vb:TALL});}
+    case 'kbCleanPress':{const s=figDef('kbSwing').frames[0],p=figDef('kbPress');return sd([s,p.frames[0],p.frames[2]],[{to:1,t:.6,hold:.3},{to:2,t:.7,hold:.4},{to:1,t:.8,hold:.2},{to:0,t:.8,hold:.2}],{mus:'abs',m3:1,bell:{m:'rack'},vb:TALL});}
+    case 'dbCleanPress':{const a=sideBody({Wn:[84,44]}),b=sideBody({Wn:[86,17],hn:[4,12]}),c=sideBody({Wn:[81.5,-8.8],hn:[4,-6]});return sd([a,b,c],[{to:1,t:.5,hold:.2},{to:2,t:.6,hold:.35},{to:1,t:.7},{to:0,t:.7,hold:.2}],{mus:'none',m4:1,vb:TALL,gear:[{t:'p',at:'Wn',s:1}]});}
+    case 'dbSqueezePress':return al('dbFloorPress');
+    case 'dbStaggerRDL':return al('dbRDL');
+    case 'dbAltFloorPress':{const U=[66,53],D=[71,71],a=lie({W:U,Wf:vadd(U,DEPTH)}),b=lie({W:D,Wf:vadd(U,DEPTH)}),c=lie({W:U,Wf:vadd(D,DEPTH)});return sd([a,b,a,c],ALT4,{vb:LY,lying:true,mus:'chest',m3:-1,gear:pair('z',1)});}
+    case 'pushupRow':{const t=pk(),b=pk(13.5),r=Object.assign({},t,{En:vadd(t.Sn,[-9,-8]),Wn:vadd(t.Sn,[-8,7])});return sd([t,b,t,r],[{to:1,t:.8},{to:0,t:.7,hold:.1},{to:3,t:.6,hold:.3},{to:0,t:.6,hold:.2}],{plank:true,floor:82,head:6.5,gear:[{t:'x',at:'Wf',s:1,far:1},{t:'x',at:'Wn',s:1}]});}
+    case 'pushupTap':case 'plankTap':{const t=pk(),b=pk(13.5),tp=Object.assign({},t,{En:vadd(t.Sn,[-6,4]),Wn:vadd(t.Sf,[3,1.5])});return key==='plankTap'?sd([t,tp],[{to:1,t:.35,hold:.2},{to:0,t:.35,hold:.1}],{plank:true,floor:82,head:6.5,mus:'abs',m3:0}):sd([t,b,t,tp],[{to:1,t:.8},{to:0,t:.7},{to:3,t:.35,hold:.2},{to:0,t:.35}],{plank:true,floor:82,head:6.5});}
+    case 'dbArnold':{const f=standFront({WL:[74,17],EL:[71,31],WR:[86,17],ER:[89,31]}),p=figDef('dbPress');return fr([f,p.frames[0],p.frames[1]],[{to:1,t:.5},{to:2,t:.6,hold:.3},{to:1,t:.6},{to:0,t:.5,hold:.2}],{vb:TALL,gear:two(1),fm:{delt:1}});}
+    case 'dbAltPress':{const L=standFront({WL:[71,-8.5],EL:[64,4],WR:[100,16],ER:[100,30]});return fr([figDef('dbPress').frames[0],L,mirrorPose(L)],[{to:1,t:.6,hold:.2},{to:0,t:.7},{to:2,t:.6,hold:.2},{to:0,t:.7}],{vb:TALL,gear:two(1),fm:{delt:1}});}
+    case 'dbPushPress':{const p=figDef('dbPress'),dip=standFront({crouch:5,WL:[60,16],EL:[60,30],WR:[100,16],ER:[100,30]});return fr([p.frames[0],dip,p.frames[1]],[{to:1,t:.25},{to:2,t:.35,hold:.4},{to:0,t:1,hold:.2}],{vb:TALL,gear:two(1),fm:{delt:1}});}
+    case 'dbUpright':return al('bandUpright',{bands:null,gear:two(1)});
+    case 'dbSideFront':{const d=standFront({WL:'down',WR:'down'}),o=standFront({WL:[42,19],EL:[55,18.5],WR:[118,19],ER:[105,18.5]}),f=standFront({WL:[70,24],EL:[66,22],WR:[90,24],ER:[94,22]});return fr([d,o,d,f],[{to:1,t:.7,hold:.3},{to:0,t:1},{to:3,t:.7,hold:.3},{to:0,t:1}],{gear:two(.82),fm:{delt:1}});}
+    case 'kbHalo':return al('dbHalo',{weight:null,gear:null,bell:{m:'goblet',at:'WL',top:1}});
+    case 'dbZottman':return al('dbCurl');
+    case 'dbAltCurl':{const c=figDef('dbCurl'),a=c.frames[0],u=c.frames[1],x=Object.assign({},a,{En:u.En,Wn:u.Wn}),y=Object.assign({},a,{Ef:u.Ef,Wf:u.Wf});return Object.assign({},c,{cat:undefined,L:undefined,frames:[a,x,y],seq:[{to:1,t:.7,hold:.3},{to:0,t:1},{to:2,t:.7,hold:.3},{to:0,t:1}]});}
+    case 'dbStepbackCurl':{const b=lunge(),S=b.Sn,Sf=b.Sf;const c=Object.assign({},b,{En:vadd(S,[.5,14]),Wn:vadd(S,[10.5,5.6]),Ef:vadd(Sf,[.5,14]),Wf:vadd(Sf,[10.5,5.6])}),st=sideBody({Wn:[82,44.5]});return sd([st,b,c,b],[{to:1,t:.8},{to:2,t:.6,hold:.3},{to:3,t:.8},{to:0,t:.8,hold:.1}],{mus:'none',m3:1,gear:pair('z',1)});}
+    case 'heelTaps':{const q={th:22,K:[90,62],F:[108,82]},a=sup(Object.assign({W:[92,82],W2:[86,74]},q)),b=sup(Object.assign({W:[86,76],W2:[92,80]},q));return sd([a,b],[{to:1,t:.35,hold:.08},{to:0,t:.35,hold:.08}],{vb:'32 40 94 50',lying:true,mus:'abs'});}
+    case 'straightArmCrunch':return sd([sup({th:4,W:[85,70],h:[6,-6]}),sup({th:34,W:[93,58],h:[6,-6],hd:14})],[{to:1,t:.7,hold:.4},{to:0,t:1,hold:.1}],{vb:'32 38 94 52',lying:true,mus:'abs'});
+    case 'kickouts':{const q={P:[76,79],lean:-34,Wn:[60,83],hn:[-10,6]};return sd([sideBody(Object.assign({Fn:[96,70]},q)),sideBody(Object.assign({Fn:[115,72]},q))],[{to:1,t:.6,hold:.15},{to:0,t:.6,hold:.15}],{vb:'38 30 90 60',lying:true,mus:'abs'});}
+    case 'hipDips':return sd([elbowPlank(11.4,1),elbowPlank(4,1),elbowPlank(15,1)],[{to:1,t:.7},{to:2,t:.8,hold:.3},{to:0,t:.5}],{plank:true,floor:82,head:6.5,mus:'abs',m3:0});
+    case 'handElbowPlank':return sd([elbowPlank(11.4),pk()],[{to:1,t:.9,hold:.3},{to:0,t:.9,hold:.3}],{plank:true,floor:82,head:6.5,mus:'abs',m3:0});
+    case 'hollowFlutter':return sd([sup({th:17,leg:10,leg2:24,W:'up',hd:8}),sup({th:17,leg:24,leg2:10,W:'up',hd:8})],[{to:1,t:.28},{to:0,t:.28}],{vb:'20 40 114 50',lying:true,mus:'abs'});
+    case 'circleCrunch':return al('crunch',{seq:[{to:1,t:1.1,hold:.2},{to:0,t:1.3,hold:.1}]});
+    case 'legLiftCrunch':return sd([sup({th:4,leg:55,W:'head',hd:14}),sup({P:[86,76],th:34,leg:82,W:'head',hd:14})],[{to:1,t:.8,hold:.3},{to:0,t:1,hold:.1}],{vb:'32 18 96 72',lying:true,mus:'abs'});
+    case 'overheadSideBend':{const a=standFront({WL:[74,-9],WR:[86,-9],EL:[64,3],ER:[96,3]}),b=standFront({bend:16,WL:[87,-6],WR:[97,-2],EL:[75,4],ER:[106,9]});return fr([a,b],[{to:1,t:1,hold:.2},{to:0,t:.9,hold:.15}],{vb:TALL,gear:one('WL',.82,0)});}
+    case 'overheadMarch':{const q={WL:[74,-9],WR:[86,-9],EL:[64,3],ER:[96,3]};return fr([standFront(q),standFront(Object.assign({KL:[76,35],FL:[74,53]},q)),standFront(Object.assign({KR:[84,35],FR:[86,53]},q))],ALT4,{vb:TALL,gear:one('WL',.82,0)});}
+    case 'twistPunch':{const a=standFront({tw:-.8,WL:[72,24],EL:[64,30],WR:[64,20],ER:[80,22]});return fr([a,mirrorPose(a)],[{to:1,t:.35,hold:.1},{to:0,t:.35,hold:.1}],{});}
+    case 'kbRussian':return al('dbRussian',{gear:null,bell:{m:'goblet'}});
+    case 'kbWoodchop':return al('dbWoodchop',{weight:null,gear:null,bell:{m:'goblet',at:'WL'}});
+    case 'kbAroundWorld':{const R=standFront({WL:[90,46],EL:[76,38],WR:[94,48]}),C=standFront({WL:[78,54],WR:[82,54]}),L=mirrorPose(R);return fr([C,R,C,L],[{to:1,t:.5},{to:0,t:.5},{to:3,t:.5},{to:0,t:.5}],{bell:{m:'line',at:'WR'}});}
+    case 'dbFarmerMarch':{const q={WL:'down',WR:'down'};return fr([standFront(q),standFront(Object.assign({KL:[76,35],FL:[74,53]},q)),standFront(Object.assign({KR:[84,35],FR:[86,53]},q))],ALT4,{gear:two(1)});}
+  }
+  return null;
+}
 function figExtra(key){
   const sd=(frames,seq,x)=>Object.assign({view:'side',segs:SEG_SIDE,frames:frames,seq:seq,floor:86.5,head:6,vb:'34 -3 92 92'},x||{});
   const fr=(frames,seq,x)=>Object.assign({view:'front',segs:SEG_FRONT,frames:frames,seq:seq,floor:86.5,head:6,vb:'34 -3 92 92'},x||{});
@@ -1399,7 +1548,7 @@ function figDef(key){
       }
     }
   }
-  if(!d)d=figExtra(key);
+  if(!d)d=figExtra(key)||figMore(key);
   if(!d)return null;
   if(d.cat==='push')d.plank=true;
   d.cat=EX[key]?EX[key].cat:(d.cat==='push'?'chest':d.cat==='kb'?'legs':d.cat||'abs');d.sq=!d.plank&&!d.lying;
@@ -1480,10 +1629,11 @@ function figSVG(key,cls){
     if(l[0]==='m3'&&(d.m3===0||(!d.plank&&!d.m3)))return;
     if(l[0]==='m4'&&!d.m4)return;
     if(d.view==='front'){const fm=d.fm||(d.cat==='abs'?{abs:1}:{});if((l[0]==='m1'||l[0]==='m2')&&!fm.abs)return;if(l[0]==='tp'&&!fm.trap)return;if(l[0]==='lt'&&!fm.lat)return;if((l[0]==='dl'||l[0]==='dr')&&!fm.delt)return;}
-    if(l[0]==='na'&&d.bell)s+='<path class="kbh" data-k="kbh"/><path class="kbb" data-k="kb"/>';
+    if((l[0]==='na'||(l[0]==='ra'&&d.view==='front'))&&d.bell&&!d.bell.top)s+='<path class="kbh" data-k="kbh"/><path class="kbb" data-k="kb"/>';
     s+='<'+(l[2]?'ellipse':'path')+' class="'+l[1]+'" data-k="'+l[0]+'"'+(l[1]==='sk'?' fill="url(#'+g+')"':'')+'/>';
     if(l[0]==='m1'&&d.belly)s+='<circle class="belly"/>';
   });
+  if(d.bell&&d.bell.top)s+='<path class="kbh" data-k="kbh"/><path class="kbb" data-k="kb"/>';
   (d.bands||[]).forEach((b,i)=>{s+='<path class="bnd" data-b="'+i+'"/>';});
   (d.gear||[]).forEach((g,i)=>{if(!g.far)s+=gr(g,i);});
   if(d.weight)s+='<g class="wt"><rect x="-7" y="-1.6" width="14" height="3.2" rx="1.4"/><rect x="-8.5" y="-4.5" width="3.6" height="9" rx="1.2"/><rect x="4.9" y="-4.5" width="3.6" height="9" rx="1.2"/></g>';
@@ -1570,13 +1720,13 @@ function drawFig(f,pose){
   if(f.shd){let a=1e9,b=-1e9;if(d.view==='front'){a=pose.Pc[0]-13;b=pose.Pc[0]+13;}else if(!d.plank&&d.view==='side'){const xs=[pose.Fn[0],pose.Ff[0],pose.Pc[0]].concat(d.lying?[pose.Hd[0]]:[]);a=Math.min.apply(null,xs)-8;b=Math.max.apply(null,xs)+8;}else for(const k in pose){const p=pose[k];if(Array.isArray(p)){if(p[0]<a)a=p[0];if(p[0]>b)b=p[0];}}f.shd.setAttribute('cx',((a+b)/2).toFixed(1));f.shd.setAttribute('rx',((b-a)/2+4).toFixed(1));}
   if(f.belly){const c=vadd(vadd(pose.Pc,vmul(vsub(pose.Nk,pose.Pc),0.36)),[pose.belly*0.5+3.4,0]);f.belly.setAttribute('cx',c[0].toFixed(1));f.belly.setAttribute('cy',c[1].toFixed(1));f.belly.setAttribute('r',Math.max(0,pose.belly).toFixed(2));}
   if(f.el&&f.el.kb){
-    const W=pose.Wn,E=pose.En,m=d.bell.m,Rb=4.6;
+    const at=d.bell.at||(pose.Wn?'Wn':'WR'),W=pose[at],E=pose['E'+at.slice(1)]||vadd(W,[0,-6]),m=d.bell.m,Rb=4.6;
     const C=m==='hip'?vadd(pose.Pc,[-1,-10.5]):m==='rack'?vadd(W,[-3.6,1.8]):m==='goblet'?vadd(W,[1.4,4.8]):vadd(W,vmul(vnorm(vsub(W,E)),5.6));
     const u=m==='hip'?[0,-1]:vnorm(vsub(W,C)),pp=[-u[1],u[0]],b0=vadd(C,vmul(u,Rb*.55)),h1=vadd(b0,vmul(pp,Rb*.72)),h2=vsub(b0,vmul(pp,Rb*.72)),cq=m==='hip'?vadd(C,[0,-9]):vadd(W,vmul(u,1.8));
     f.el.kb.setAttribute('d',cirP(C,Rb));
     f.el.kbh.setAttribute('d','M'+F1(h1[0])+' '+F1(h1[1])+'Q'+F1(cq[0])+' '+F1(cq[1])+' '+F1(h2[0])+' '+F1(h2[1]));
   }
-  if(f.gr)f.gr.forEach(n=>{const g=d.gear[+n.dataset.g],w=pose[g.at],el=pose['E'+g.at.slice(1)],a=g.t==='p'&&el?Math.atan2(w[1]-el[1],w[0]-el[0])*180/Math.PI+90:0;n.setAttribute('transform','translate('+F1(w[0])+' '+F1(w[1]+(g.t==='x'?1:0))+') rotate('+F1(a)+') scale('+(g.s||1)+')');});
+  if(f.gr)f.gr.forEach(n=>{const g=d.gear[+n.dataset.g],w=vadd(pose[g.at],g.off||[0,0]),el=pose['E'+g.at.slice(1)],a=g.rot!=null?g.rot:g.t==='p'&&el?Math.atan2(w[1]-el[1],w[0]-el[0])*180/Math.PI+90:0;n.setAttribute('transform','translate('+F1(w[0])+' '+F1(w[1]+(g.t==='x'?1:0))+') rotate('+F1(a)+') scale('+(g.s||1)+')');});
   if(f.bn)f.bn.forEach(n=>{const b=d.bands[+n.dataset.b],q=k=>k==='back'?vadd(pose.Sn,[-7,7]):k==='heel'?vadd(pose.Fn,[-7,-1]):pose[k],A=q(b[0]),B=q(b[1]);n.setAttribute('d','M'+F1(A[0])+' '+F1(A[1])+'L'+F1(B[0])+' '+F1(B[1]));n.setAttribute('stroke-width',clamp(3.2-vlen(vsub(A,B))/45,1.5,3.2).toFixed(2));});
   if(f.wt){const w=pose[d.weight];f.wt.setAttribute('transform','translate('+w[0].toFixed(1)+' '+(w[1]+2).toFixed(1)+')');}
 }
@@ -2167,7 +2317,7 @@ function renderGuide(){
       return '<button type="button" class="gi c-'+c+'" data-k="'+k+'"><div class="tile">'+figSVG(k)+'</div><div class="nm">'+esc(e.name)+'</div><div class="lk">'+gearName(e.eq)+(lock?' · '+lock:'')+'</div></button>';}).join('');
     g.querySelectorAll('.gi').forEach(b=>b.onclick=()=>{const k=b.dataset.k,ex=g.querySelector('.gd');if(ex){const same=ex.dataset.k===k;ex.remove();if(same)return;}
       const d=document.createElement('div');d.className='gd';d.dataset.k=k;const e=EX[k];
-      d.innerHTML=(e.hands?'<div style="max-width:150px;margin:0 0 8px">'+handsSVG(e.hands)+'</div>':'')+'<b>'+esc(e.name)+'</b> · '+esc(e.tag)+(e.side?' · na stronę':e.unit==='sec'?' · na czas':'')+'<br>'+esc(e.cue);
+      d.innerHTML=(e.hands?'<div style="max-width:150px;margin:0 0 8px">'+handsSVG(e.hands)+'</div>':'')+'<b>'+esc(e.name)+'</b> · '+esc(e.tag)+(e.side?' · na stronę':e.unit==='sec'?' · na czas':'')+'<br>'+esc(e.cue)+(e.src?'<br><span class="tiny muted">Z kanału FitCircuits: '+esc(e.src)+'</span>':'');
       const items=Array.from(g.children).filter(x=>x.classList.contains('gi')),idx=items.indexOf(b),rowEnd=Math.min(items.length-1,idx+(idx%2===0?1:0));items[rowEnd].after(d);});
   });
   scanFigs(box);
