@@ -7,6 +7,7 @@ https://fredtestujeai-hash.github.io/Klata/
 - Podział czasu z kolejności priorytetów (klatka, brzuch, biceps, ramiona, plecy, dolna partia ciała), przeciąganych w Ustawieniach.
 - Ćwiczenia w blokach według sprzętu: bez sprzętu, hantle 12,5 kg, hantle 6 kg, kettlebell 25 kg, guma. Najwyżej trzy rodzaje sprzętu dziennie.
 - 143 ćwiczenia z animowanymi postaciami (w tym 59 z kanału YouTube FitCircuits), wymiana ćwiczenia na losowe inne na tę samą partię.
+- Rozciąganie po treningu: 27 pozycji z kanału FitCircuits, 10 minut na każde 60 minut ćwiczeń, poza czasem treningu, dobrane do przećwiczonych mięśni; także po przerwanym treningu.
 - Poziom każdego ćwiczenia: wszystkie serie na celu dają +1 poziom (co najmniej +1 powtórzenie lub +3 s na serię). Osobny poziom każdej partii i wspólna intensywność 1–10, która rośnie z postępem.
 - Trening prowadzony seria po serii, zegar przerw, wcześniejsze zakończenie z zapisem.
 - Rangi, odznaki, wykresy i historia liczone z zapisanych treningów.
